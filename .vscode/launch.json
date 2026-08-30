@@ -5,17 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Launch Vivaldi",
+            "name": "Launch Vivaldi (local portfolio)",
             "request": "launch",
             "type": "pwa-chrome",
-            "url": "http://localhost:8080",
+            "url": "http://localhost:8081",
             "webRoot": "${workspaceFolder}"
         },
         {
             "type": "pwa-msedge",
             "request": "launch",
-            "name": "Open index.html",
-            "file": "d:\\Development\\ProfilePageGitHub\\index.html"
+            "name": "Launch Edge (local portfolio)",
+            "url": "http://localhost:8081",
+            "webRoot": "${workspaceFolder}"
         }
     ]
 }

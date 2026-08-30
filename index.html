@@ -1,24 +1,154 @@
-<html>
-    <head>
-        <title>Kyle Peplow</title>
-        <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-        <link rel="stylesheet" href="css/MenuBar.css" />
-        <script src="js/MenuControl.js"></script>
-    </head>
-    <body onload="Display('DisplayArea', 'home')">
-        <div class="topnav" id="navbar">
-            <a href="#home"     onclick="Display('DisplayArea', 'home',     SwitchHeader, this)" class="active">Home</a>
-            <a href="#career"   onclick="Display('DisplayArea', 'career',   SwitchHeader, this)">Career</a>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kyle Peplow's software projects, automation tools, and game-development experiments.">
+    <title>Kyle Peplow | Software & Automation</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/MenuBar.css">
+    <script src="js/MenuControl.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" onclick="Display('DisplayArea', 'home', SwitchHeader, this)">
+            <span class="brand-mark">&lt;/&gt;</span>
+            <span>Kyle Peplow</span>
+        </a>
+        <nav class="topnav" id="navbar" aria-label="Primary navigation">
+            <a href="#home" onclick="Display('DisplayArea', 'home', SwitchHeader, this)" class="active">Home</a>
             <a href="#projects" onclick="Display('DisplayArea', 'projects', SwitchHeader, this)">Projects</a>
-            <a href="#about"    onclick="Display('DisplayArea', 'about',    SwitchHeader, this)">About Me</a>
-            <a href="#gaming"   onclick="Display('DisplayArea', 'gaming',   SwitchHeader, this)">Gaming</a>
-            <a href="#hobbies"  onclick="Display('DisplayArea', 'hobbies',  SwitchHeader, this)">Hobbies</a>
-            <a href="#contact"  onclick="Display('DisplayArea', 'contact',  SwitchHeader, this)">Contact</a>
-        </div>
+            <a href="#career" onclick="Display('DisplayArea', 'career', SwitchHeader, this)">Focus</a>
+            <a href="#gaming" onclick="Display('DisplayArea', 'gaming', SwitchHeader, this)">Gaming</a>
+            <a href="#hobbies" onclick="Display('DisplayArea', 'hobbies', SwitchHeader, this)">Hobbies</a>
+            <a href="#about" onclick="Display('DisplayArea', 'about', SwitchHeader, this)">About</a>
+            <a href="#contact" onclick="Display('DisplayArea', 'contact', SwitchHeader, this)">Contact</a>
+        </nav>
+    </header>
+    <main id="DisplayArea" class="page-content" aria-live="polite">
+        <section id="home" class="page-section hero">
+            <div class="hero-layout">
+                <div>
+                    <p class="eyebrow">Software · automation · games</p>
+                    <h1>I build useful things for complicated systems.</h1>
+                    <p class="hero-copy">I'm Kyle Peplow, a software engineer with a background in game development who now enjoys making self-hosted tools, practical automation, and game-focused software that makes technology feel more approachable.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#projects" onclick="Display('DisplayArea', 'projects', SwitchHeader, document.querySelector('#navbar a[href=\'#projects\']'))">Explore projects</a>
+                        <a class="button button-secondary" href="https://github.com/KazeEternal" rel="me">GitHub profile</a>
+                    </div>
+                </div>
+                <aside class="home-status" aria-label="Portfolio focus">
+                    <div class="home-status__header"><span>BUILD STATUS</span><span class="status-dot" aria-label="Active"></span></div>
+                    <div class="home-status__body">
+                        <div class="status-row"><span class="status-label">Focus</span><span class="status-value">Tools &amp; systems</span></div>
+                        <div class="status-row"><span class="status-label">Current build</span><span class="status-value status-value--active">Scriptor</span></div>
+                        <div class="status-row"><span class="status-label">In development</span><span class="status-value status-value--active">GameStation</span></div>
+                        <div class="status-row"><span class="status-label">Foundation</span><span class="status-value">Game engineering</span></div>
+                    </div>
+                </aside>
+            </div>
+            <div class="metric-grid" aria-label="Portfolio highlights">
+                <div class="metric"><strong>21</strong><span>credited game contributions</span></div>
+                <div class="metric"><strong>18</strong><span>games listed in professional credits</span></div>
+                <div class="metric"><strong>.NET</strong><span>current desktop and services focus</span></div>
+            </div>
+            <div class="section">
+                <p class="eyebrow">Current work</p>
+                <div class="card-grid">
+                    <article class="card"><h3>Scriptor</h3><p>A desktop automation hub for organizing, parameterizing, and running useful scripts without living in a terminal.</p><a href="#projects" onclick="Display('DisplayArea', 'projects', SwitchHeader, document.querySelector('#navbar a[href=\'#projects\']'))">See the project →</a></article>
+                    <article class="card"><h3>GameStation</h3><p>An early self-hosted foundation for keeping game libraries and save data available across Windows, Linux, and TrueNAS.</p><a href="#projects" onclick="Display('DisplayArea', 'projects', SwitchHeader, document.querySelector('#navbar a[href=\'#projects\']'))">See the project →</a></article>
+                    <article class="card"><h3>Tooling that fits</h3><p>From game-engine tools to desktop automation, I focus on clear interfaces, safe defaults, and systems that respect the people operating them.</p><a href="#about" onclick="Display('DisplayArea', 'about', SwitchHeader, document.querySelector('#navbar a[href=\'#about\']'))">More about me →</a></article>
+                </div>
+            </div>
+        </section>
 
-        <div style="padding-left:16px" id="DisplayArea">
-            <h2>Display Area Test</h2>
-            <p>WIP Kyle Peplow page</p>
-        </div>
-    </body>
+        <section id="projects" class="page-section" hidden>
+            <p class="eyebrow">Selected work</p><h1>Projects built to be used.</h1>
+            <p class="section-intro">Personal software projects and selected game-industry work. The personal work is where I explore self-hosting, automation, game preservation, engines, and rendering; the professional work reflects collaborative game development.</p>
+            <div class="section">
+                <p class="eyebrow">Personal &amp; independent projects</p>
+                <h2 class="project-category">Built to solve problems and explore ideas.</h2>
+                <div class="card-grid">
+                <article class="card"><p class="eyebrow">Automation</p><h3>Scriptor</h3><p>A Windows desktop application for discovering and running C# automation routines. It provides parameter forms, playlists, execution logs, command shortcuts, and a quick command palette for frequently used tasks.</p><div class="tag-list"><span class="tag">.NET</span><span class="tag">Avalonia</span><span class="tag">C# scripting</span></div></article>
+                <article class="card"><p class="eyebrow">Game preservation</p><h3>GameStation</h3><p>A self-hosted save-sync and emulator-library foundation intended for TrueNAS, Windows, and SteamOS/Linux. The scaffold includes a REST service, SQLite metadata, a CLI, and emulator integration groundwork.</p><div class="tag-list"><span class="tag">.NET</span><span class="tag">SQLite</span><span class="tag">REST</span></div></article>
+                <article class="card"><p class="eyebrow">Infrastructure</p><h3>Pond ecosystem</h3><p>A collection of personal services and utilities for maintaining a self-hosted environment, including automation scripts, dashboards, media helpers, and system-health tooling.</p><div class="tag-list"><span class="tag">Self-hosting</span><span class="tag">Operations</span><span class="tag">Automation</span></div></article>
+                <article class="card"><p class="eyebrow">Modding &amp; tools</p><h3>Save and game utilities</h3><p>Ongoing experiments around game saves, console tooling, recompilation projects, and utilities for making older games easier to enjoy and preserve.</p><div class="tag-list"><span class="tag">Game tooling</span><span class="tag">Reverse engineering</span><span class="tag">Utilities</span></div></article>
+                <article class="card"><p class="eyebrow">Engine &amp; rendering</p><h3>Shard Engine and Ray Tracer</h3><p>Personal engine, pipeline, scene-authoring, and particle-tool work across C#, C++11, XNA/MonoGame, DirectX, and Vulkan exploration. A separate ray tracer explored runtime scene assembly and multicore CPU rendering.</p><div class="tag-list"><span class="tag">C#</span><span class="tag">C++</span><span class="tag">Graphics</span></div></article>
+                <article class="card"><p class="eyebrow">Independent game</p><h3>Elemental Shards</h3><p>A puzzle game prototyped at FIEA, then rebuilt from ActionScript in XNA and adapted for PlayStation Mobile. The work included shader-driven asset optimization, post-processing, particles, and authoring tools.</p><div class="tag-list"><span class="tag">XNA</span><span class="tag">Shaders</span><span class="tag">PlayStation Vita</span></div></article>
+                </div>
+            </div>
+            <div class="section">
+                <p class="eyebrow">Professional &amp; team work</p>
+                <h2 class="project-category">Game development in collaboration.</h2>
+                <div class="card-grid">
+                    <article class="card"><p class="eyebrow">Game development · FIEA</p><h3>Plushy Knight</h3><p>A cinematic adventure game built on Havok Vision Engine. I served as camera, gameplay, cinematics, and tools engineer, building player-controlled, on-rails, and cinematic camera systems alongside character-control and haptic-feedback work.</p><div class="tag-list"><span class="tag">Gameplay</span><span class="tag">Cinematics</span><span class="tag">Tools</span></div><a href="projects/plushy-knight.html">Read the case study →</a></article>
+                    <article class="card"><p class="eyebrow">Studio credits</p><h3>21 credits across 18 games</h3><p>Professional game-development experience spanning engineering, tools, and consulting work, including credits with EA Tiburon and Iron Galaxy Orlando.</p><div class="tag-list"><span class="tag">Game development</span><span class="tag">Collaboration</span><span class="tag">Shipping titles</span></div><a href="https://www.mobygames.com/person/724180/kyle-a-peplow/">View complete MobyGames credits →</a></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="career" class="page-section" hidden>
+            <p class="eyebrow">How I work</p><h1>Useful software over unnecessary ceremony.</h1>
+            <p class="section-intro">I gravitate toward work where software removes friction: turning repetitive processes into dependable tools, making technical systems understandable, and giving people control over their own data and hardware.</p>
+            <div class="section card-grid">
+                <article class="card"><h3>Game-industry foundation</h3><p>Professional game-development work includes EA Tiburon and Iron Galaxy Orlando, with 21 credits across 18 games listed by MobyGames.</p><a href="https://www.mobygames.com/person/724180/kyle-a-peplow/">View complete MobyGames credits →</a></article>
+                <article class="card"><h3>Automation with a human interface</h3><p>Scripts are powerful, but they should not require everyone to remember command-line syntax. I like turning reliable automation into approachable workflows.</p></article>
+                <article class="card"><h3>Self-hosted by design</h3><p>I value systems that can live on hardware you control, remain useful offline, and do not make a cloud account a prerequisite for ownership.</p></article>
+                <article class="card"><h3>Games worth preserving</h3><p>Game libraries and save data matter. I enjoy building tools that help keep those experiences portable, organized, and available over time.</p></article>
+            </div>
+
+            <div class="section">
+                <p class="eyebrow">Selected professional credits</p>
+                <div class="credits-toolbar">
+                    <label class="credits-sort" for="credits-sort">
+                        <span>Sort credits by</span>
+                        <select id="credits-sort">
+                            <option value="release">Release year</option>
+                            <option value="work">Work period &amp; studio</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="credits-grid" class="card-grid">
+                    <article class="card">
+                        <h3>Professional credits</h3>
+                        <ul id="credits-list" class="credit-list"><li><span>Loading the editable credits data…</span></li></ul>
+                        <a href="https://www.mobygames.com/person/724180/kyle-a-peplow/">See all credits on MobyGames →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="gaming" class="page-section" hidden>
+            <p class="eyebrow">Gaming</p><h1>Playing games is only half the hobby.</h1>
+            <p class="section-intro">I'm interested in the technology around games too: emulation, preservation, modding, libraries, and the tools that help games remain playable on the hardware people actually use. That interest grew from building gameplay, cameras, cinematics, rendering experiments, and developer tools.</p>
+            <div class="section card-grid">
+                <article class="card"><h3>Preservation</h3><p>Keeping personal libraries and save files intact across platforms is a technical challenge worth solving.</p></article>
+                <article class="card"><h3>Emulation</h3><p>Emulators make it possible to revisit great games, and thoughtful tooling makes those experiences less fragile.</p></article>
+                <article class="card"><h3>Making &amp; modding</h3><p>Game tools invite experimentation: understanding data formats, improving workflows, and seeing how systems fit together.</p></article>
+            </div>
+        </section>
+
+        <section id="hobbies" class="page-section" hidden>
+            <p class="eyebrow">Beyond the code</p><h1>Tinkering is the through line.</h1>
+            <p class="section-intro">Whether it is a home-lab service, an automation workflow, or a game setup, I enjoy understanding how things work and making them work better.</p>
+            <div class="section card-grid">
+                <article class="card"><h3>Home infrastructure</h3><p>Running and improving services at home is a practical way to learn systems, networking, and reliability.</p></article>
+                <article class="card"><h3>Automation</h3><p>I enjoy finding repeated work and replacing it with an intentional, inspectable process.</p></article>
+                <article class="card"><h3>Retro &amp; modern games</h3><p>Exploring game history and the technology that keeps it accessible remains a favorite source of side projects.</p></article>
+            </div>
+        </section>
+
+        <section id="about" class="page-section" hidden>
+            <p class="eyebrow">About</p><h1>Curious about the systems behind the screen.</h1>
+            <div class="statement"><p>I'm a builder at heart: part software developer, part systems tinkerer, and always interested in finding a better way to make technology work for people.</p></div>
+            <div class="section"><h2>What I enjoy building</h2><ul class="list"><li>Desktop tools that turn complicated routines into clear, repeatable actions.</li><li>Self-hosted services and automation that provide visibility and control.</li><li>Game-library, emulator, and save-management utilities, informed by game-engineering work in graphics, gameplay, cinematics, and tools.</li><li>Small quality-of-life improvements that make a system easier to use tomorrow than it was today.</li></ul></div>
+        </section>
+
+        <section id="contact" class="page-section" hidden>
+            <p class="eyebrow">Contact</p><h1>Find me where the work is.</h1>
+            <p class="section-intro">The best place to see what I am building and share feedback is GitHub.</p>
+            <div class="hero-actions"><a class="button" href="https://github.com/KazeEternal" rel="me">github.com/KazeEternal</a></div>
+        </section>
+    </main>
+</body>
 </html>

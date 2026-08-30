@@ -1,0 +1,164 @@
+    {
+  "credits": [
+    {
+      "title": "Call of Duty: Black Ops 7",
+      "year": 2025,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineering",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Black Ops 6",
+      "year": 2024,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineering",
+      "description": ""
+    },
+    {
+      "title": "XDefiant",
+      "year": 2024,
+      "platform": "PS4/PS5/XB1/XB/PC",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Associate Tools Engineer",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Modern Warfare III",
+      "year": 2023,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineering",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Modern Warfare II",
+      "year": 2022,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineering",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Warzone",
+      "year": 2020,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineers",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Modern Warfare",
+      "year": 2019,
+      "platform": "Windows/PS4/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Engineering & Tools",
+      "role": "Engineering",
+      "description": ""
+    },
+    {
+      "title": "South Park: The Fractured But Whole",
+      "year": 2017,
+      "platform": "Windows/PS4/XB1/Nintendo Switch",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Tools and Pipeline Engineer",
+      "role": "Associate Tools Engineer",
+      "description": ""
+    },
+    {
+      "title": "Killer Instinct",
+      "year": 2016,
+      "platform": "Windows/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "UI and Store Front",
+      "role": "UI Engineer, Tools, Scripting (UI)",
+      "description": ""
+    },
+    {
+      "title": "Madden NFL 25",
+      "year": 2013,
+      "platform": "PS3/PS4/X360/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Graphics and Tools Engineer",
+      "role": "Software Engineers",
+      "description": ""
+    },
+	{
+      "title": "Madden NFL 15",
+      "year": 2013,
+      "platform": "PS3/PS4/X360/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Graphics and Tools Engineer",
+      "role": "Software Engineers",
+      "description": ""
+    },
+    {
+      "title": "NCAA Football 14",
+      "year": 2013,
+      "platform": "PS3/PS4/X360/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Graphics and Tools Engineer",
+      "role": "Software Engineers",
+      "description": ""
+    },
+	 {
+      "title": "NCAA Football 15",
+      "year": 2013,
+      "platform": "PS3/PS4/X360/XB1",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Graphics and Tools Engineer",
+      "role": "Software Engineers",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Warzone Mobile",
+      "year": 2024,
+      "platform": "Android",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Additional Credits",
+      "role": "Sr. Software Engineer",
+      "description": ""
+    },
+    {
+      "title": "Call of Duty: Vanguard",
+      "year": 2021,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Additional Credits",
+      "role": "Sr. Software Engineer",
+      "description": "Supporting Tools and providing ownership of effects related tools for the game play run time environment. (Support Studio @ Raven)"
+    },
+    {
+      "title": "Divekick: Addition Edition",
+      "year": 2014,
+      "platform": "PC/XB1/PS3/PS4/Vita",
+      "studio": "",
+      "workPeriod": { "start": "", "end": "" },
+      "category": "Additional Credits",
+      "role": "Software Engineer",
+      "description": "Engineering: UI, Graphics, Tools, Network, PhyreEngine Version Migration, XB1 Phyre Engine Porting <br/> Design: Redesigned the input handling for the UI system, adding various scrolling implementations. Redesigned the controller system to utilize the full controller instead of the clever tongue and cheek UI Input of two buttons for Quality of Life. Adjusted rendering bugs. "
+    }
+  ]
+}
