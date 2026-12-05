@@ -5,11 +5,29 @@ import { controllerMorph, startControllerMorph, controllerCredit } from './contr
 export const SECTIONS = [
     { id: 'home', label: 'Home', icon: '🏠', blurb: 'Start here: who I am and what I am building', color: '#2f9e44', tile: 'Welcome' },
     { id: 'about', label: 'History', icon: '🧭', blurb: 'From FIEA to core tech: the road so far', color: '#1798a8', tile: 'About Kyle' },
-    { id: 'projects', label: 'Projects', icon: '🧰', blurb: 'Personal, academic and professional work', color: '#3c7fd6', tile: '17 projects' },
-    { id: 'credits', label: 'Credits', icon: '🎮', blurb: '18 shipped games and counting', color: '#3949ab', tile: '18 games' },
+    { id: 'projects', label: 'Projects', icon: '🧰', blurb: 'Personal, academic and professional work', color: '#3c7fd6', tile: 'Projects', tpl: { tile: '{projects} projects' } },
+    { id: 'credits', label: 'Credits', icon: '🎮', blurb: 'Shipped games and counting', color: '#3949ab', tile: 'Shipped games', tpl: { blurb: '{games} shipped games and counting', tile: '{games} games' } },
     { id: 'blog', label: 'Blog', icon: '📝', blurb: 'AI, tools, side projects and the industry', color: '#f08c2e', tile: 'Notes & essays' },
     { id: 'trophies', label: 'Trophies', icon: '🏆', blurb: 'Achievements across Steam, PlayStation and Xbox', color: '#8650e0', tile: 'Steam · PSN · Xbox' }
 ];
+
+// Totals that grow over time are counted from the data, never typed in by hand:
+//   games    = every entry in data/credits.json (official, commercially released games only)
+//   personal = personal and academic projects in data/projects.json with status "shipped"
+//              (released on my own: the Santa sled game, Plushy Knight, ...)
+//   projects = every entry in data/projects.json
+// A section's `tpl` holds its text with {games}/{personal}/{projects} placeholders; loadCounts()
+// fills them in once the data has loaded.
+export const COUNTS = { games: null, personal: null, projects: null };
+export const fillCounts = (str) => str.replace(/\{(\w+)\}/g, (m, k) => (COUNTS[k] ?? m));
+export async function loadCounts() {
+    const [{ credits }, { projects }] = await Promise.all([getJSON('data/credits.json'), getJSON('data/projects.json')]);
+    COUNTS.games = credits.length;
+    COUNTS.projects = projects.length;
+    COUNTS.personal = projects.filter((p) => p.group !== 'professional' && p.status === 'shipped').length;
+    for (const s of SECTIONS) for (const [k, v] of Object.entries(s.tpl || {})) s[k] = fillCounts(v);
+    return COUNTS;
+}
 
 const cache = new Map();
 export async function getJSON(url) {
@@ -86,7 +104,7 @@ function projectCard(p, { feature = false } = {}) {
 
 /* ------------------------------------------------------------------ home */
 async function home() {
-    const [{ projects }, posts] = await Promise.all([getJSON('data/projects.json'), loadPosts().catch(() => [])]);
+    const [{ projects }, posts] = await Promise.all([getJSON('data/projects.json'), loadPosts().catch(() => []), loadCounts()]);
     const featured = projects.filter((p) => p.featured);
     const date = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
     const dx = daysUntilChristmas();
@@ -100,7 +118,8 @@ async function home() {
                 <p>Game developer and generalist tools engineer. I've spent most of my career in core tech: engines, pipelines, effects and the tools that let big teams ship. Off the clock I rebuild dead online services and run a small home cloud.</p>
                 <div class="chips">
                     <span class="chip">📅 ${esc(date)}</span>
-                    <span class="chip">🎮 18 shipped games</span>
+                    <span class="chip">🎮 ${COUNTS.games} shipped games</span>
+                    <span class="chip">🕹️ ${COUNTS.personal} personal releases</span>
                     <span class="chip">🛠️ Building RestlessMoon</span>
                     ${dx <= 40 ? `<span class="chip">🎄 ${dx} days until Christmas</span>` : ''}
                 </div>
@@ -155,12 +174,43 @@ async function home() {
                 <div class="card__top"><span class="card__logo">🗂️</span><div><h3>MobyGames</h3><div class="card__meta">Full credit list</div></div></div>
                 <p>Every game I've been credited on, in one place.</p>
             </a>
-            <a class="card" data-accent="orange" href="mailto:kyle.a.peplow@gmail.com">
-                <div class="card__top"><span class="card__logo">📮</span><div><h3>Email</h3><div class="card__meta">kyle.a.peplow@gmail.com</div></div></div>
+            <a class="card" data-accent="orange" href="#/home" data-mail aria-label="Email me">
+                <div class="card__top"><span class="card__logo">📮</span><div><h3>Email</h3><div class="card__meta"><canvas class="mail-img" aria-hidden="true"></canvas></div></div></div>
                 <p>Work, collaborations, or just to talk shop.</p>
             </a>
         </div>
-    </div>`, after: wireStrip };
+    </div>`, after: (root) => { wireStrip(root); wireMail(root); } };
+}
+
+// The email address never appears as text in the page or the source: it's stored scrambled, drawn
+// into a canvas as a picture for people to read, and only turned into a mailto: link at the moment
+// someone clicks. Scrapers reading the HTML or the DOM find nothing to harvest.
+const MAIL = [70,68,72,5,71,66,74,70,76,107,92,68,71,91,78,91,5,74,5,78,71,82,64];
+const unscramble = () => MAIL.map((n) => String.fromCharCode(n ^ 0x2b)).reverse().join('');
+function wireMail(root) {
+    const card = root.querySelector('[data-mail]');
+    if (!card) return;
+    const cv = card.querySelector('.mail-img');
+    const draw = () => {
+        const meta = getComputedStyle(cv.parentElement);
+        const ratio = window.devicePixelRatio || 1;
+        const g = cv.getContext('2d');
+        g.font = `${meta.fontWeight} ${meta.fontSize} ${meta.fontFamily}`;
+        const text = unscramble();
+        const w = Math.ceil(g.measureText(text).width) + 2, h = Math.ceil(parseFloat(meta.fontSize) * 1.4);
+        cv.width = w * ratio; cv.height = h * ratio;
+        cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        g.scale(ratio, ratio);
+        g.font = `${meta.fontWeight} ${meta.fontSize} ${meta.fontFamily}`;
+        g.fillStyle = meta.color;
+        g.textBaseline = 'middle';
+        g.fillText(text, 1, h / 2);
+    };
+    (document.fonts?.ready || Promise.resolve()).then(draw);
+    card.addEventListener('click', (e) => {
+        e.preventDefault();
+        location.href = ['mai', 'lto:'].join('') + unscramble();
+    });
 }
 
 function wireStrip(root) {
@@ -177,7 +227,7 @@ function accentHex(a) {
 /* ------------------------------------------------------------------ about */
 const TIMELINE = [
     { when: 'Today', accent: '#2f9e44', title: 'Tools, core tech, and bringing games back online', text: 'Generalist tools engineering by day. By night: RestlessMoon (a replacement server for Fuse on PS3), Pond (my home platform) and a pile of automation and preservation utilities.' },
-    { when: '2019 – today', accent: '#222b78', title: 'Call of Duty at Activision', text: 'Senior Software Engineer, and Expert Engineer since early 2024. Core tech and tools across Modern Warfare (2019), Vanguard, Modern Warfare II and III, Black Ops 6 and 7, Modern Warfare 4 and Warzone Mobile, plus Warzone\'s seasonal updates every year since launch. On Vanguard I owned effects tools for the gameplay runtime in support of Raven. Also credited on XDefiant.' },
+    { when: '2020 – today', accent: '#222b78', title: 'Raven Software (Activision): Call of Duty', text: 'Senior Software Engineer, and Expert Engineer since early 2024. I joined Raven in 2020, first supporting Modern Warfare (2019) after launch while getting Black Ops Cold War ready. Since then: core tech and tools across Black Ops Cold War, Vanguard, Modern Warfare II and III, Black Ops 6 and 7, Modern Warfare 4 and Warzone Mobile, plus Warzone\'s seasonal updates every year since launch. On Vanguard I owned effects tools for the gameplay runtime in support of Raven. Also credited on XDefiant.' },
     { when: '2014 – 2017', accent: '#c9364a', title: 'Iron Galaxy, Orlando', text: 'Divekick: Addition Edition (UI, graphics, tools, network, the PhyreEngine migration and Xbox One port), Killer Instinct (UI engineering, UI scripting and tools, including the store front) and tools and pipeline work on South Park: The Fractured But Whole.' },
     { when: '2013', accent: '#2f9e44', title: 'EA Tiburon', text: 'Graphics and tools engineering on Madden NFL 25, Madden NFL 15 and NCAA Football 14: my first job in the industry.' },
     { when: '2011 – 2012', accent: '#c2255c', title: 'Florida Interactive Entertainment Academy (UCF)', text: 'Camera, gameplay, cinematics and tools engineer on Plushy Knight. Also a Kinect co-op game (Run Run Run), a ray tracer, and the first version of Elemental Shards.' }
@@ -203,7 +253,7 @@ async function about(sub = 'story') {
             </section>
             <div class="prose">
                 <p class="lead">I'm Kyle Peplow, a software engineer who has spent his career making games and, more often, making the things that make games.</p>
-                <p>I started at the Florida Interactive Entertainment Academy, where I built cameras, cinematics and tools for <a href="#/projects/plushy-knight">Plushy Knight</a> and wrote my first engine on the side. From there I went to EA Tiburon on Madden and NCAA Football, then to Iron Galaxy in Orlando for Divekick, Killer Instinct and South Park. Since 2019 I've worked on Call of Duty.</p>
+                <p>I started at the Florida Interactive Entertainment Academy, where I built cameras, cinematics and tools for <a href="#/projects/plushy-knight">Plushy Knight</a> and wrote my first engine on the side. From there I went to EA Tiburon on Madden and NCAA Football, then to Iron Galaxy in Orlando for Divekick, Killer Instinct and South Park. Since 2020 I've been at Raven Software, working on Call of Duty.</p>
                 <p>Across all of it I've been a generalist in core tech: graphics, UI, networking, porting, effects, and above all tools. I like being the person who notices that a team does the same painful thing every day, and then makes it go away.</p>
                 <p>Outside work I'm a tinkerer. I run a home platform called Pond, I write automation for everything, and lately I've been bringing a shut-down online game back to life with <a href="#/projects/restlessmoon">RestlessMoon</a>. I also play a lot of games, and I have the trophies to prove it.</p>
             </div>`,

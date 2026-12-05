@@ -1,7 +1,7 @@
 // Site shell: menu, hash router, the display area that sections load into, the classic/console
 // switch, and controller + keyboard input for both views.
 
-import { SECTIONS, VIEWS } from './views.js';
+import { SECTIONS, VIEWS, loadCounts } from './views.js';
 import { Pad } from './gamepad.js';
 import { glyph, prompts, setGlyphStyle } from './glyphs.js';
 import { Cursor } from './cursor.js';
@@ -187,7 +187,7 @@ function back() {
 }
 
 document.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea, select')) return;
+    if (santaActive || e.target.closest('input, textarea, select')) return;
     if (consoleMenuActive() && hub) {
         if (e.key === 'ArrowLeft' || e.key === 'a') { hub.prev(); e.preventDefault(); }
         else if (e.key === 'ArrowRight' || e.key === 'd') { hub.next(); e.preventDefault(); }
@@ -245,6 +245,7 @@ function moveFocus(dx, dy) {
 }
 
 Pad.on('button', (btn) => {
+    if (santaActive) return;
     root.classList.add('pad-active');
     if (welcomeOpen) { if (btn === 'a') closeWelcome(true); else if (btn === 'b') closeWelcome(false); return; }
     if (btn === 'r3') { toggleCursor(); return; }
@@ -274,10 +275,11 @@ Pad.on('button', (btn) => {
 });
 Pad.on('stick', (x, y) => { if (Cursor.on) Cursor.stick(x, y); });
 Pad.on('scroll', (dy) => {
+    if (santaActive) return;
     const scroller = root.dataset.mode === 'console' ? $('#display') : window;
     scroller.scrollBy({ top: dy, behavior: 'instant' });
 });
-Pad.on('look', (x, y) => hub?.look(x, y));
+Pad.on('look', (x, y) => { if (!santaActive) hub?.look(x, y); });
 window.addEventListener('mousemove', (e) => { if (e.isTrusted) root.classList.remove('pad-active'); }, { passive: true });
 
 /* ---------------- music ---------------- */
@@ -299,10 +301,22 @@ const firstTouch = (e) => {
 };
 ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, firstTouch, { once: true, capture: true }));
 Pad.on('button', (btn) => {
-    if (welcomeOpen) return;
+    if (welcomeOpen || santaActive) return;
     if (btn === 'select') toggleMusic();
     else if (!Music.on && wantMusic() && !toggleMusic.tried) { toggleMusic.tried = true; Music.start(); }
 });
+
+/* ---------------- Santa game ---------------- */
+// The sled game takes over the screen: hold the music and sounds, stop drawing the ring, and ignore
+// our own controls until it closes. Its launch starfield picks up from the ring's own stars.
+let santaActive = false;
+window.santaHooks = {
+    // (the launch moves the whole page down; .santa-launch keeps our fixed layers from being clipped)
+    launch() { santaActive = true; root.classList.add('santa-launch'); Music.suspend(); if (Cursor.on) toggleCursor(); },
+    ready() { hub?.pause(true); },
+    exit() { hub?.pause(false); Music.resume(); setTimeout(() => { santaActive = false; root.classList.remove('santa-launch'); }, 2100); },
+    stars() { return root.dataset.mode === 'console' ? hub?.screenStars() || [] : []; }
+};
 
 /* ---------------- welcome ---------------- */
 // Shown when the 3D view starts. Browsers only allow sound after a click or key press, so this doubles
@@ -349,4 +363,10 @@ Pad.on('style', renderWelcomeHint);
 /* ---------------- boot ---------------- */
 setMode(root.dataset.mode, false);
 route();
+// fill in the totals (games shipped, projects) once the data is in, then redraw what shows them
+loadCounts().then(() => {
+    hub?.refreshLabels();
+    const i = SECTIONS.findIndex((s) => s.id === current.section);
+    if (i >= 0) updateHud(i);
+}).catch(() => {});
 if (root.dataset.mode === 'console' && !new URLSearchParams(location.search).has('nowelcome')) openWelcome();

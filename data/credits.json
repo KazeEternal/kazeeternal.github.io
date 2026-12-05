@@ -4,7 +4,7 @@
       "title": "Call of Duty: Modern Warfare 4",
       "year": 2026,
       "platform": "Windows/PS5/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -23,7 +23,7 @@
       "yearLabel": "2020–now",
       "live": true,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "2020",
         "end": ""
@@ -41,7 +41,7 @@
       "title": "Call of Duty: Black Ops 7",
       "year": 2025,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -58,7 +58,7 @@
       "title": "Call of Duty: Black Ops 6",
       "year": 2024,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -92,7 +92,7 @@
       "title": "Call of Duty: Modern Warfare III",
       "year": 2023,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -109,7 +109,7 @@
       "title": "Call of Duty: Modern Warfare II",
       "year": 2022,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -123,10 +123,10 @@
       "cover": ""
     },
     {
-      "title": "Call of Duty: Modern Warfare",
-      "year": 2019,
-      "platform": "Windows/PS4/XB1",
-      "studio": "Activision",
+      "title": "Call of Duty: Black Ops Cold War",
+      "year": 2020,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -134,6 +134,23 @@
       "category": "Engineering & Tools",
       "role": "Sr. Software Engineer",
       "description": "",
+      "art": "",
+      "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/CoD_Black_Ops_Cold_War_logo.svg/960px-CoD_Black_Ops_Cold_War_logo.svg.png",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/3/31/BOCW_Cover_Art.jpg"
+    },
+    {
+      "title": "Call of Duty: Modern Warfare",
+      "year": 2019,
+      "platform": "Windows/PS4/XB1",
+      "studio": "Raven Software (Activision)",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
+      "category": "Engineering & Tools",
+      "role": "Sr. Software Engineer",
+      "description": "Joined Raven in 2020: supported the live game after launch while getting Black Ops Cold War ready.",
       "art": "",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/5/57/Call_of_Duty_Modern_Warfare_Logo.png",
       "thumb": "",
@@ -246,7 +263,7 @@
       "title": "Call of Duty: Warzone Mobile",
       "year": 2024,
       "platform": "Android",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -264,7 +281,7 @@
       "title": "Call of Duty: Vanguard",
       "year": 2021,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "Activision",
+      "studio": "Raven Software (Activision)",
       "workPeriod": {
         "start": "",
         "end": ""
@@ -295,5 +312,5 @@
       "cover": ""
     }
   ],
-  "_help": "yearLabel overrides the year shown (sorting still uses year). live: true marks an ongoing live-service game. Art (all optional): art = wide background, logo = transparent logo shown when the row expands, thumb = small banner shown instead when there's no logo, cover = box art (used as a blurred background and shown on expand). logoInvert flips a black logo to white; logoBright lifts a grey one. logoScale enlarges a logo that has a lot of empty space around it."
+  "_help": "Only official, commercially released games go in this list: the site counts its entries for the shipped-games total everywhere (Home, the Credits crystal). Personal releases are counted from projects.json instead (status \"shipped\"). yearLabel overrides the year shown (sorting still uses year). live: true marks an ongoing live-service game. Art (all optional): art = wide background, logo = transparent logo shown when the row expands, thumb = small banner shown instead when there's no logo, cover = box art (used as a blurred background and shown on expand). logoInvert flips a black logo to white; logoBright lifts a grey one. logoScale enlarges a logo that has a lot of empty space around it."
 }

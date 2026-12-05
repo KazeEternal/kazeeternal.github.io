@@ -20,6 +20,16 @@ const SCHEDULE = {
 
 const Z_TOP = 2147483000;
 
+// Optional hooks a host page can set on window.santaHooks before the sled launches:
+//   launch()  the sled was clicked (pause your own audio and animation here)
+//   ready()   the game is on screen (stop rendering anything hidden behind it)
+//   exit()    the game closed and the page is coming back (resume)
+//   stars()   [{x, y, near}] in 0..1 screen space: stars already showing, so the launch starfield
+//             can pick up exactly where the page's own sky leaves off
+const hook = (name, ...args) => {
+    try { const h = window.santaHooks && window.santaHooks[name]; return h ? h(...args) : undefined; } catch (e) { return undefined; }
+};
+
 let flying = false;
 let launching = false;
 let timer = 0;
@@ -263,32 +273,61 @@ function makeStarfield() {
     Object.assign(canvas.style, { position: 'fixed', inset: '0', zIndex: '-1', pointerEvents: 'none', background: '#050914' });
     document.documentElement.appendChild(canvas);
     const ctx = canvas.getContext('2d');
-    const stars = Array.from({ length: 260 }, () => ({
-        x: Math.random(), y: Math.random(), s: Math.random() < 0.85 ? 2 : 3, a: rand(0.35, 1), tw: rand(0, 6.28)
+    // Start from the host page's own stars when it offers them, then fill in the rest of the sky.
+    const seeded = (hook('stars') || []).slice(0, 220).map((p) => ({
+        x: p.x, y: p.y, s: p.near > 0.5 ? 3 : 2, a: rand(0.55, 1), tw: rand(0, 6.28), depth: 0.6 + (p.near || 0) * 1.6
     }));
-    let offset = 0;
+    const stars = seeded.concat(Array.from({ length: Math.max(0, 260 - seeded.length) }, () => {
+        const s = Math.random() < 0.85 ? 2 : 3;
+        return { x: Math.random(), y: Math.random(), s, a: rand(0.35, 1), tw: rand(0, 6.28), depth: s === 3 ? 2 : rand(0.5, 1.4) };
+    }));
     let running = true;
     let speed = 40;
+    let shown = speed;
+    let last = performance.now();
     const draw = (now) => {
         if (!running) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
         if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        offset += speed / 60;
-        const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        shown += (speed - shown) * Math.min(1, dt * 4);
+        const w = canvas.width, h = canvas.height;
+        const g = ctx.createLinearGradient(0, 0, 0, h);
         g.addColorStop(0, '#02040c');
         g.addColorStop(1, '#0b1838');
         ctx.fillStyle = g;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, w, h);
+        // Stars fall past as the sled climbs. The faster we go the longer they streak, nearer stars
+        // faster than distant ones, so the climb really feels like speed.
+        const streak = Math.max(0, Math.abs(shown) - 60) * 0.11;
+        ctx.lineCap = 'round';
         for (const st of stars) {
-            const h = canvas.height;
-            const y = (((st.y * h + offset * (st.s - 1)) % h) + h) % h;
-            ctx.globalAlpha = st.a * (0.75 + 0.25 * Math.sin(now / 400 + st.tw));
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(Math.round(st.x * canvas.width), Math.round(y), st.s, st.s);
+            st.y += (shown * st.depth * dt) / h;
+            st.y = ((st.y % 1) + 1) % 1;
+            const x = Math.round(st.x * w), y = st.y * h;
+            const a = st.a * (0.75 + 0.25 * Math.sin(now / 400 + st.tw));
+            const len = streak * st.depth;
+            if (len > 1.5) {
+                const dir = shown > 0 ? -1 : 1;
+                const grad = ctx.createLinearGradient(x, y, x, y + dir * len);
+                grad.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+                grad.addColorStop(1, 'rgba(180,210,255,0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = st.s * 0.8;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x, y + dir * len);
+                ctx.stroke();
+            } else {
+                ctx.globalAlpha = a;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x, Math.round(y), st.s, st.s);
+                ctx.globalAlpha = 1;
+            }
         }
-        ctx.globalAlpha = 1;
         requestAnimationFrame(draw);
     };
     requestAnimationFrame(draw);
@@ -318,6 +357,7 @@ function sinkPage() {
 function raisePage(stars) {
     const html = document.documentElement;
     const body = document.body;
+    hook('exit');
     // The page glides back up and fades in while the starry backdrop fades away behind it.
     saved.bodyOpacity = saved.bodyOpacity === undefined ? body.style.opacity : saved.bodyOpacity;
     body.style.transition = 'none';
@@ -327,7 +367,7 @@ function raisePage(stars) {
     body.style.transform = 'translateY(0)';
     body.style.opacity = '1';
     if (stars) {
-        stars.setSpeed(-160);
+        stars.setSpeed(-700);
         stars.canvas.style.transition = 'opacity 1.9s ease';
         requestAnimationFrame(() => { stars.canvas.style.opacity = '0'; });
     }
@@ -391,6 +431,7 @@ async function launch(sled, state) {
     launching = true;
     flying = false;
     clearTimeout(timer);
+    hook('launch');
     // Start downloading the game straight away, but go full screen first and let the page
     // settle at its new size, so the take-off itself runs without a jump.
     const gameModule = import('./santa-game.js?v=' + VERSION);
@@ -427,7 +468,7 @@ async function launch(sled, state) {
             const y = startY + 30 * Math.sin(p * Math.PI) - e * e * (startY + sled.height + window.innerHeight * 0.4);
             const ang = (state.leftToRight ? -1 : 1) * Math.min(35, e * 50);
             sled.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)' + (state.leftToRight ? '' : ' scaleX(-1)');
-            stars.setSpeed(40 + e * 260);
+            stars.setSpeed(40 + e * e * 1400);
             if (p < 1) requestAnimationFrame(step);
             else resolve();
         };
@@ -447,7 +488,7 @@ async function launch(sled, state) {
     mod.startGame({
         exitLabel: SITE.exitLabel,
         globalScores: SITE.globalScores,
-        onReady: () => stars.setSpeed(0),
+        onReady: () => { stars.setSpeed(0); hook('ready'); },
         onExit: () => {
             if (document.fullscreenElement) {
                 document.exitFullscreen().catch(() => {});

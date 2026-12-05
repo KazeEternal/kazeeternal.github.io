@@ -283,12 +283,12 @@ export function createHub(canvas, sections, { onFocus, onOpen }) {
     window.addEventListener('resize', resize);
     resize();
 
-    let last = performance.now(), t = 0, raf = 0, alive = true;
+    let last = performance.now(), t = 0, raf = 0, alive = true, paused = false;
     const white = new THREE.Color('#fff');
     function frame(now) {
         if (!alive) return;
         raf = requestAnimationFrame(frame);
-        if (document.hidden) { last = now; return; }
+        if (document.hidden || paused) { last = now; return; }
         const dt = Math.min((now - last) / 1000, 0.05);
         last = now; t += dt;
         const k = 1 - Math.pow(0.002, dt);
@@ -457,6 +457,19 @@ export function createHub(canvas, sections, { onFocus, onOpen }) {
         prev: () => select(sel - 1),
         open: () => onOpen?.(sel),
         setOpen,
+        // redraw the crystals' captions (after the totals load)
+        refreshLabels() { tiles.forEach((tl, i) => { tl.tex.dispose(); tl.texOn.dispose(); tl.tex = tileTexture(tl.s, false); tl.texOn = tileTexture(tl.s, true); applyTex(tl, i === sel); }); },
+        // stop drawing while something else has the screen (the Santa game)
+        pause(p) { paused = p; },
+        // where the drifting motes are on screen right now, so a 2D starfield can pick up from them
+        screenStars() {
+            const v = new THREE.Vector3(), out = [];
+            for (let i = 0; i < MOTES; i++) {
+                v.set(motePos[i * 3], motePos[i * 3 + 1], motePos[i * 3 + 2]).project(camera);
+                if (v.z < 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1) out.push({ x: (v.x + 1) / 2, y: (1 - v.y) / 2, near: 1 - v.z });
+            }
+            return out;
+        },
         look: (x, y) => { look.rx = x * 1.2; look.ry = y * 0.8; },
         dispose() {
             alive = false;

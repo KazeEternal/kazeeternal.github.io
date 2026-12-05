@@ -42,10 +42,10 @@
       "status": "active",
       "accent": "green",
       "icon": "🪷",
-      "summary": "My self-hosted home platform: a family dashboard tying together media, wishlists, network and Wi-Fi management, cameras, and Hawkeye, a backup and host-health monitor with agents on every server. This site borrows its look.",
+      "summary": "My self-hosted home platform: a family dashboard tying together media, wishlists, home network tools, cameras, and a backup and health monitor for the house servers. This site borrows its look.",
       "highlights": [
-        "Hawkeye: agent-based host health, backup jobs, storage and service checks with alerts",
-        "Network views for switch ports, Wi-Fi access points and connected devices",
+        "Backup and health monitoring for the home servers, with alerts",
+        "Home network overview for the family",
         "Family wishlists, media carousels, analytics and power (UPS) monitoring",
         "Holiday easter eggs, like the sled game you can play on this site"
       ],
@@ -234,11 +234,11 @@
       "id": "cod",
       "title": "Call of Duty",
       "group": "professional",
-      "year": "2019–now",
+      "year": "2020–now",
       "status": "active",
       "accent": "navy",
       "icon": "🎖️",
-      "summary": "Senior, then Expert Engineer at Activision. Core tech and tools across Modern Warfare (2019), Vanguard, Modern Warfare II and III, Black Ops 6 and 7, Modern Warfare 4 and Warzone Mobile, plus Warzone's seasonal updates every year since launch, including ownership of effects tools for the gameplay runtime.",
+      "summary": "Senior, then Expert Engineer at Raven Software (Activision) since 2020. Joined supporting Modern Warfare (2019) after launch, then core tech and tools across Black Ops Cold War, Vanguard, Modern Warfare II and III, Black Ops 6 and 7, Modern Warfare 4 and Warzone Mobile, plus Warzone's seasonal updates every year since launch, including ownership of effects tools for the gameplay runtime.",
       "tags": [
         "Core tech",
         "Tools",

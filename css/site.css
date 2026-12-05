@@ -607,3 +607,6 @@ html[data-mode="console"] body:has(.pad-bar:not([hidden])) .pad-bar { bottom: 18
 @keyframes labelTick { from { opacity: 0; transform: translate(-50%, 5px); } }
 .photo-credit { margin: 1.6rem 0 0; font-size: .78rem; color: var(--ink-faint); }
 .photo-credit a { color: inherit; }
+
+/* while the Santa game launches or returns, the page slides as one piece (see santaHooks in app.js) */
+html.santa-launch body { overflow: visible !important; min-height: 100vh; }

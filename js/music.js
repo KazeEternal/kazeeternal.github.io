@@ -134,5 +134,16 @@ export const Music = {
         master.gain.linearRampToValueAtTime(0, ac.currentTime + 1.5);
         listeners.forEach((fn) => fn(false));
     },
+    // Hold everything (music and sound effects share this context) while something else plays, such
+    // as the Santa game, and carry on afterwards. The schedule restarts cleanly rather than piling up.
+    suspend() {
+        if (!ac) return;
+        timers.forEach(clearTimeout); timers = [];
+        ac.suspend().catch(() => {});
+    },
+    resume() {
+        if (!ac) return;
+        ac.resume().then(() => { if (playing && !timers.length) schedule(); }).catch(() => {});
+    },
     toggle() { return playing ? (this.stop(), false) : (this.start(), true); }
 };
