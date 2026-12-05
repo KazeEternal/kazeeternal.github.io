@@ -2,7 +2,10 @@
 <html lang="en" data-mode="classic">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="Kyle Peplow (KazeEternal): game developer and generalist tools engineer in core tech. Projects, history, blog and trophies.">
     <meta name="theme-color" content="#2f9e44">
     <meta property="og:title" content="Kyle Peplow · Tools &amp; Core Tech Engineer">
@@ -53,6 +56,7 @@
         <div class="topbar-tools">
             <span class="hud-clock" id="hud-clock" aria-hidden="true"></span>
             <button class="pill-btn pill-btn--small music-toggle" id="music-toggle" type="button" aria-pressed="false" title="Background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-toggle__label">Music</span></button>
+            <button class="pill-btn pill-btn--small fs-toggle" id="fs-toggle" type="button" title="Full screen" aria-label="Full screen" hidden><span aria-hidden="true">⛶</span></button>
             <button class="pill-btn pill-btn--small" id="mode-toggle" type="button" title="Switch between the 3D console view and the classic view"></button>
         </div>
     </header>

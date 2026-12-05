@@ -17,6 +17,7 @@ const toggle = $('#mode-toggle');
 let hub = null;
 let current = { section: null, sub: null };
 let navToken = 0;
+let freshView = false; // a page just appeared: the first d-pad press goes to its starting element
 
 $('#year').textContent = new Date().getFullYear();
 const clockEl = $('#hud-clock');
@@ -70,6 +71,7 @@ async function load(section, sub) {
     progress.style.width = '100%';
     body.innerHTML = view.html;
     view.after?.(body);
+    freshView = true;
     // Keep controller focus on the page after a tab switch, so the d-pad carries on from the tab.
     if (root.classList.contains('pad-active') && !Cursor.on && (!document.activeElement || document.activeElement === document.body))
         body.querySelector('.tabs .is-active, .side .is-active')?.focus({ preventScroll: true });
@@ -87,7 +89,7 @@ window.addEventListener('hashchange', route);
 function setOpen(open) {
     document.body.classList.toggle('display-open', open);
     hub?.setOpen(open);
-    if (open) setTimeout(() => body.focus({ preventScroll: true }), 50);
+    if (open) { freshView = true; setTimeout(() => body.focus({ preventScroll: true }), 50); }
     renderBar();
 }
 $('#display-close').addEventListener('click', () => setOpen(false));
@@ -162,14 +164,45 @@ function stopConsole() {
     document.body.classList.remove('display-open');
 }
 
+/* ---------------- full screen on phones (3D view) ---------------- */
+// Phones get the whole screen in the 3D view: the first tap (or picking 3D) asks the browser for full
+// screen, and the ⛶ button toggles it. iPhones don't allow it for pages, so there the layout just fills
+// the visible screen (and it opens edge to edge when saved to the home screen).
+const phone = matchMedia('(pointer: coarse) and (max-width: 900px), (pointer: coarse) and (max-height: 500px)');
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fsOK = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+const fsBtn = $('#fs-toggle');
+function enterFullscreen() {
+    if (!fsOK || fsEl() || root.dataset.mode !== 'console' || !phone.matches) return;
+    const el = document.documentElement;
+    try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' })?.catch?.(() => {}); } catch { /* refused */ }
+}
+function exitFullscreen() {
+    if (!fsEl()) return;
+    try { (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {}); } catch { /* ignore */ }
+}
+const syncFs = () => {
+    fsBtn.hidden = !(fsOK && phone.matches && root.dataset.mode === 'console');
+    fsBtn.classList.toggle('is-active', !!fsEl());
+    root.classList.toggle('is-fullscreen', !!fsEl());
+};
+fsBtn.addEventListener('click', () => (fsEl() ? exitFullscreen() : enterFullscreen()));
+['fullscreenchange', 'webkitfullscreenchange'].forEach((t) => document.addEventListener(t, syncFs));
+phone.addEventListener?.('change', syncFs);
+window.addEventListener('pointerup', (e) => {
+    if (e.target?.closest?.('#mode-toggle, #fs-toggle, #welcome')) return;
+    enterFullscreen();
+}, { once: true, capture: true });
+
 function setMode(mode, remember = true) {
     root.dataset.mode = mode;
     if (remember) try { localStorage.setItem('kp.mode', mode); } catch { /* private mode */ }
     toggle.innerHTML = mode === 'console' ? '<span aria-hidden="true">📄</span> Classic view' : '<span aria-hidden="true">🕹️</span> 3D view';
-    if (mode === 'console') { startConsole(); setOpen(false); } else { stopConsole(); }
+    if (mode === 'console') { startConsole(); setOpen(false); } else { stopConsole(); exitFullscreen(); }
     renderBar();
+    syncFs();
 }
-toggle.addEventListener('click', () => setMode(root.dataset.mode === 'console' ? 'classic' : 'console'));
+toggle.addEventListener('click', () => { setMode(root.dataset.mode === 'console' ? 'classic' : 'console'); enterFullscreen(); });
 
 /* ---------------- input: keyboard ---------------- */
 function consoleMenuActive() { return root.dataset.mode === 'console' && !document.body.classList.contains('display-open'); }
@@ -222,9 +255,19 @@ function focusables() {
 }
 // Spatial navigation: move focus to the nearest control in the pushed direction.
 function moveFocus(dx, dy) {
+    const start = body.querySelector('[data-pad-start]');
+    if (freshView && start && start.offsetParent !== null) {
+        freshView = false;
+        start.focus({ preventScroll: true });
+        start.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+    }
+    freshView = false;
     const items = focusables();
     const cur = document.activeElement && items.includes(document.activeElement) ? document.activeElement : null;
-    if (!cur) { (items.find((el) => el.closest('#display')) || items[0])?.focus(); return; }
+    if (!cur) { (start || items.find((el) => el.closest('#display')) || items[0])?.focus(); return; }
+    const up = dy < 0 && cur.dataset.padUp && body.querySelector(cur.dataset.padUp);
+    if (up) { up.focus({ preventScroll: true }); up.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     const a = cur.getBoundingClientRect();
     const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
     let best = null, bestScore = Infinity;
@@ -347,6 +390,7 @@ function closeWelcome(enter3d) {
     if (enter3d) {
         try { localStorage.setItem('kp.music', sound ? 'on' : 'off'); } catch { /* private mode */ }
         if (sound) Music.start();
+        enterFullscreen();
     } else setMode('classic');
 }
 $('#welcome-enter').addEventListener('click', () => closeWelcome(true));

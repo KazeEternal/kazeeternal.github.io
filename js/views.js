@@ -377,7 +377,9 @@ async function credits(sub = 'year') {
     }).join('');
     const head = '<thead><tr><th>Game</th><th>Year</th><th>Role</th><th>Area</th><th>Platforms</th></tr></thead>';
     return { html: `
-    <div class="view reveal">
+    <div class="view reveal view--credits">
+        <i class="credits-sentinel" aria-hidden="true"></i>
+        <div class="credits-head">
         <section class="banner banner--navy">
             ${controllerMorph()}
             <div style="flex:1">
@@ -389,12 +391,45 @@ async function credits(sub = 'year') {
         <div class="tabs">
             <a class="pill-btn ${sub !== 'area' ? 'is-active' : ''}" href="#/credits/year">By year</a>
             <a class="pill-btn ${sub === 'area' ? 'is-active' : ''}" href="#/credits/area">By area</a>
+            <span class="credits-pos" aria-hidden="true"></span>
+        </div>
         </div>
         ${sub === 'area'
             ? [...byCat].map(([k, v]) => `${secHead('🗂️', esc(k), `${v.length} title${v.length > 1 ? 's' : ''}`, 'blue')}<div class="table-wrap"><table>${head}<tbody>${rows(v)}</tbody></table></div>`).join('')
             : `<div class="table-wrap"><table>${head}<tbody>${rows(list)}</tbody></table></div>`}
         <p class="photo-credit">${controllerCredit}</p>
-    </div>`, after: startControllerMorph };
+    </div>`, after: (root) => { startControllerMorph(root); wireCredits(root); } };
+}
+
+// Credits: the banner and tabs stay pinned while the table scrolls under them (the banner slims down
+// once you scroll), the first controller press lands on the top row, and the focused row gets a
+// spotlight with a "3 / 18" position readout.
+function wireCredits(root) {
+    const view = root.querySelector('.view--credits');
+    if (!view) return;
+    const head = view.querySelector('.credits-head');
+    const rows = [...view.querySelectorAll('.credit-row')];
+    if (rows[0]) { rows[0].dataset.padStart = ''; rows[0].dataset.padUp = '.credits-head .pill-btn.is-active'; }
+    const console3d = document.documentElement.dataset.mode === 'console';
+    const scroller = console3d ? document.getElementById('display') : null;
+    const top = console3d ? 0 : (document.querySelector('.topbar')?.offsetHeight || 0);
+    view.style.setProperty('--sticky-top', top + 'px');
+    const setH = () => view.style.setProperty('--credits-head-h', (head.offsetHeight + top) + 'px');
+    setH();
+    const ro = new ResizeObserver(setH);
+    ro.observe(head);
+    const io = new IntersectionObserver(([e]) => view.classList.toggle('is-scrolled', !e.isIntersecting),
+        { root: scroller, rootMargin: `-${top + 1}px 0px 0px 0px` });
+    io.observe(view.querySelector('.credits-sentinel'));
+    const pos = view.querySelector('.credits-pos');
+    view.addEventListener('focusin', (e) => {
+        const i = rows.indexOf(e.target.closest?.('.credit-row'));
+        pos.textContent = i >= 0 ? `${i + 1} / ${rows.length}` : '';
+        pos.classList.toggle('is-on', i >= 0);
+    });
+    view.addEventListener('focusout', (e) => { if (!e.relatedTarget?.closest?.('.credit-row')) pos.classList.remove('is-on'); });
+    const stop = () => { if (!view.isConnected) { ro.disconnect(); io.disconnect(); } else setTimeout(stop, 2000); };
+    setTimeout(stop, 2000);
 }
 
 /* ------------------------------------------------------------------ blog */
