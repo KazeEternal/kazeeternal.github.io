@@ -42,6 +42,7 @@ const SCORE_KEY = 'pondSantaSled.scores.v1';
 const INITIALS_KEY = 'pondSantaSled.initials';
 const MUTE_KEY = 'pondSantaSled.muted';
 const LEGEND_KEY = 'pondSantaSled.legend';
+const TOUCH_KEY = 'pondSantaSled.touchScheme';
 // Graphics quality. 'high' for desktop GPUs; 'low' for phones, tablets and modest machines
 // (no shadows, coarser voxels, fewer lights, 1x pixels). Override with ?santaq=low|high.
 const QUALITY = (() => {
@@ -818,6 +819,15 @@ const TOUCH_CSS = `
 .ss-tb-throw{width:var(--B);height:var(--B);right:calc(var(--sr) + var(--g) + (var(--S) - var(--B)) / 2);bottom:calc(var(--sb) + var(--g) * 2 + var(--S));border-color:#f2c230}
 .ss-tb-turbo{width:var(--B);height:var(--B);right:calc(var(--sr) + var(--g) * 2 + var(--S));bottom:calc(var(--sb) + var(--g))}
 .ss-tb-chute{width:var(--b);height:var(--b);right:calc(var(--sr) + var(--g) * 2 + var(--S) + (var(--B) - var(--b)) / 2);bottom:calc(var(--sb) + var(--g) * 2 + var(--B))}
+.ss-tb-fire{width:var(--B);height:var(--B);right:calc(var(--sr) + var(--g) + (var(--S) - var(--B)) / 2);bottom:calc(var(--sb) + var(--g) * 2 + var(--S));border-color:#80d8ff;display:none}
+.ss-tb-swap{width:var(--b);height:var(--b);right:calc(var(--sr) + var(--g) * 2 + var(--S) + (var(--B) - var(--b)) / 2);bottom:calc(var(--sb) + var(--g) * 3 + var(--B) + var(--b));border-color:#f2c230;font-size:clamp(8px,2.3vmin,11px);display:none}
+.ss-touch.ss-s1 .ss-tb-throw{display:none}
+.ss-touch.ss-s1 .ss-tb-fire{display:flex}
+.ss-touch.ss-s2 .ss-tb-swap{display:flex}
+.ss-touch.ss-gift-stick .ss-aim{border-color:rgba(255,213,79,.6)}
+.ss-touch.ss-gift-stick .ss-aim i{background:rgba(255,213,79,.8);box-shadow:0 0 12px rgba(255,213,79,.55)}
+.ss-aim b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,5vmin,26px);pointer-events:none;opacity:.9;z-index:1}
+.ss-aim.ss-armed{box-shadow:0 0 0 3px rgba(255,213,79,.55),0 0 22px rgba(255,213,79,.5)}
 .ss-tb-pause{width:34px;height:34px;border-radius:9px;font-size:13px;left:var(--sl);top:calc(var(--st) + clamp(44px,13vmin,62px))}
 .ss-rotate{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(5,9,20,.92);font-weight:800;font-size:18px;z-index:5;padding:20px}
 @media (orientation:portrait){.ss-root.ss-touchmode .ss-rotate{display:flex}}
@@ -833,8 +843,10 @@ class TouchControls {
         el.innerHTML = `
 <div class="ss-tzone"></div>
 <div class="ss-stick ss-move ss-idle"><i></i></div>
-<div class="ss-stick ss-aim ss-idle"><i></i></div>
+<div class="ss-stick ss-aim ss-idle"><i></i><b>❄</b></div>
 <div class="ss-tb ss-tb-throw" data-b="throw">🎁<br>GIFT</div>
+<div class="ss-tb ss-tb-fire" data-b="fire">❄<br>FIRE</div>
+<div class="ss-tb ss-tb-swap" data-b="swap">⇄<br>🎁 AIM</div>
 <div class="ss-tb ss-tb-turbo" data-b="turbo">🐕<br>ZOOM</div>
 <div class="ss-tb ss-tb-chute" data-b="chute">☂<br>CHUTE</div>
 <div class="ss-tb ss-tb-pause" data-b="pause">❚❚</div>
@@ -847,6 +859,15 @@ class TouchControls {
         this.el = el;
         this.moveStick = el.querySelector('.ss-move');
         this.aimStick = el.querySelector('.ss-aim');
+        this.aimIcon = this.aimStick.querySelector('b');
+        this.swapBtn = el.querySelector('.ss-tb-swap');
+        // Option 1: snowballs fly the way the sled is going (FIRE button), the right stick only
+        // throws presents, on release. Option 2: the original layout, plus a button that flips the
+        // right stick between the snowball cannon and presents.
+        let saved = null;
+        try { saved = localStorage.getItem(TOUCH_KEY); } catch (err) { saved = null; }
+        this.stickMode = 'gun';
+        this.setScheme(saved === '2' ? 2 : 1, false);
         this.pointers = new Map();
         this.on = [];
         const add = (t, type, fn) => { t.addEventListener(type, fn, { passive: false }); this.on.push([t, type, fn]); };
@@ -866,6 +887,25 @@ class TouchControls {
         });
         const touchy = (navigator.maxTouchPoints || 0) > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         if (touchy) { this.setActive(true); game.input.lastDevice = 'touch'; }
+    }
+
+    setScheme(n, save = true) {
+        this.scheme = n === 2 ? 2 : 1;
+        if (save) try { localStorage.setItem(TOUCH_KEY, String(this.scheme)); } catch (err) { /* private mode */ }
+        this.el.classList.toggle('ss-s1', this.scheme === 1);
+        this.el.classList.toggle('ss-s2', this.scheme === 2);
+        this.syncStick();
+    }
+
+    // true when the right stick is throwing presents rather than aiming the cannon
+    giftStick() { return this.scheme === 1 || this.stickMode === 'gift'; }
+
+    syncStick() {
+        const gift = this.giftStick();
+        this.el.classList.toggle('ss-gift-stick', gift);
+        this.aimIcon.textContent = gift ? '🎁' : '❄';
+        // shows what a tap switches the right stick to
+        this.swapBtn.innerHTML = gift ? '⇄<br>❄ AIM' : '⇄<br>🎁 AIM';
     }
 
     setActive(on) {
@@ -901,6 +941,17 @@ class TouchControls {
         const btn = e.target.closest('.ss-tb');
         if (btn) {
             const b = btn.dataset.b;
+            if (b === 'swap') {
+                this.stickMode = this.stickMode === 'gift' ? 'gun' : 'gift';
+                this.syncStick();
+                game.sfx.select();
+                if (game.ui && game.ui.toast) {
+                    game.ui.toast.textContent = this.stickMode === 'gift' ? '🎁 Right stick: presents (let go to throw)' : '❄ Right stick: snowball cannon';
+                    game.ui.toast.style.opacity = '1';
+                    clearTimeout(game.toastT);
+                    game.toastT = setTimeout(() => { if (game.ui) game.ui.toast.style.opacity = '0'; }, 1600);
+                }
+            }
             this.state.buttons[b] = true;
             this.state.buttons[b + 'Hit'] = true;
             btn.classList.add('ss-down');
@@ -935,7 +986,11 @@ class TouchControls {
         const knob = (p.kind === 'aim' ? this.aimStick : this.moveStick).firstElementChild;
         knob.style.transform = `translate(${dx}px,${dy}px)`;
         if (p.kind === 'move') this.state.move = [dx / R, dy / R];
-        else { this.state.aim = [dx / R, dy / R]; this.state.aimMag = Math.min(d / R, 1); }
+        else {
+            this.state.aim = [dx / R, dy / R];
+            this.state.aimMag = Math.min(d / R, 1);
+            this.aimStick.classList.toggle('ss-armed', this.giftStick() && this.state.aimMag > 0.3);
+        }
     }
 
     up(e) {
@@ -952,7 +1007,10 @@ class TouchControls {
             this.moveStick.style.top = '';
             this.moveStick.firstElementChild.style.transform = '';
         } else {
-            // the aim stays where it was pointed; only the firing stops
+            // the aim stays where it was pointed; only the firing stops. In present mode letting go
+            // throws the present along the arc that was showing (slide back to the middle to cancel).
+            if (this.giftStick() && this.state.aimMag > 0.3) this.state.buttons.throwHit = true;
+            this.aimStick.classList.remove('ss-armed');
             this.state.aimMag = 0;
             this.aimStick.classList.add('ss-idle');
             this.aimStick.firstElementChild.style.transform = '';
@@ -969,10 +1027,13 @@ class TouchControls {
         const b = s.buttons;
         inp.padAxes = [s.move[0], s.move[1], s.aimMag > 0.25 ? s.aim[0] : 0, s.aimMag > 0.25 ? s.aim[1] : 0];
         const btn = inp.padButtons.slice();
-        btn[0] = btn[0] || !!(b.throw || b.throwHit);
+        const gift = this.giftStick();
+        inp.touchAim = gift ? 'gift' : 'gun';
+        inp.touchScheme = this.scheme;
+        btn[0] = btn[0] || !!(b.throwHit || (this.scheme === 2 && b.throw));
         btn[1] = btn[1] || !!(b.chute || b.chuteHit);
         btn[6] = btn[6] || !!b.turbo;
-        btn[7] = btn[7] || s.aimMag > 0.7;
+        btn[7] = btn[7] || (this.scheme === 1 ? !!b.fire : !gift && s.aimMag > 0.7);
         btn[9] = btn[9] || !!(b.pause || b.pauseHit);
         inp.padButtons = btn;
         for (const k of Object.keys(b)) if (k.endsWith('Hit')) delete b[k];
@@ -2390,7 +2451,9 @@ class SantaGame {
             s.turning = true;
             s.turnLeft = Math.PI;
             s.turnTarget = dir > 0 ? Math.PI : 0;
-            s.turnOmega = (dir > 0 ? 1 : -1) * (s.z > 0.5 ? -1 : 1) * 2.9;
+            // touch option 1 swings round in a much tighter arc
+            const tight = inp.lastDevice === 'touch' && inp.touchScheme === 1 ? 1.9 : 1;
+            s.turnOmega = (dir > 0 ? 1 : -1) * (s.z > 0.5 ? -1 : 1) * 2.9 * tight;
         }
         // Turbo runs on stamina: hold it for about four seconds from full. Run it dry and the
         // rockets sputter out until the bar has refilled to a third.
@@ -2552,10 +2615,17 @@ class SantaGame {
         const inp = this.input;
         const [sx, sy] = [inp.padAxes[2], inp.padAxes[3]];
         const mag = Math.hypot(sx, sy);
-        if (inp.lastDevice === 'pad' || inp.lastDevice === 'touch') {
+        const touch = inp.lastDevice === 'touch';
+        if (touch && inp.touchScheme === 1) {
+            // touch option 1: the cannon points the way the sled is flying
+            const v = this.sledVelocity;
+            if (Math.hypot(v.x, v.y) > 3) this.gunDir.set(v.x, v.y, 0).normalize();
+            else this.gunDir.set(Math.cos(this.sled.heading) >= 0 ? 1 : -1, 0, 0);
+        }
+        if (inp.lastDevice === 'pad' || touch) {
             if (mag > 0.3) {
                 // the snowball cannon swivels freely; presents are tossed within the 170 degree fan
-                this.gunDir.set(sx, -sy, 0).normalize();
+                if (!touch || inp.touchAim !== 'gift') this.gunDir.set(sx, -sy, 0).normalize();
                 this.aim.a = clamp(Math.atan2(sx, -sy), -AIM_HALF_FAN, AIM_HALF_FAN);
                 this.aim.power = POWER_MIN + clamp((mag - 0.3) / 0.65, 0, 1) * (POWER_MAX - POWER_MIN);
             }
@@ -3934,6 +4004,7 @@ ${hitsLine}
         this.showMenu('', body, [
             { label: 'Start Adventure', action: () => this.startAdventure() },
             { label: 'High Scores', action: () => this.showScores(null, true) },
+            ...(touch && this.touch ? [{ label: `Controls: Option ${this.touch.scheme} ⇄`, action: () => { this.touch.setScheme(this.touch.scheme === 1 ? 2 : 1); this.showTitleMenu(); } }] : []),
             { label: this.exitLabel, action: () => this.exit() }
         ], { live: true, cls: 'ss-title' });
         const press = document.createElement('div');
@@ -4096,13 +4167,19 @@ ${hitsLine}
         this.sfx.stopLoops();
         this.sfx.sleep();
         this.sled.boosting = false;
-        const help = this.input.lastDevice === 'touch'
-            ? `<div class="ss-small" style="line-height:1.7">Left thumb: fly &nbsp;·&nbsp; Right stick: aim (push hard to fire)<br>GIFT: throw a present &nbsp;·&nbsp; ZOOM: Husky Zoomies! &nbsp;·&nbsp; CHUTE: parachute<br>Tap a weapon at the top to switch</div>`
+        const touch = this.input.lastDevice === 'touch';
+        const scheme = this.touch ? this.touch.scheme : 1;
+        const help = touch
+            ? (scheme === 1
+                ? `<div class="ss-small" style="line-height:1.7"><b>Controls: Option 1</b><br>Left thumb: fly &nbsp;·&nbsp; FIRE: snowballs the way you're flying<br>Right stick: aim a present, let go to throw (slide back to the middle to cancel)<br>ZOOM: Husky Zoomies! &nbsp;·&nbsp; CHUTE: parachute &nbsp;·&nbsp; Tap a weapon at the top to switch</div>`
+                : `<div class="ss-small" style="line-height:1.7"><b>Controls: Option 2</b><br>Left thumb: fly &nbsp;·&nbsp; Right stick: aim (push hard to fire)<br>⇄: switch the right stick to presents (let go to throw) and back<br>GIFT: throw a present &nbsp;·&nbsp; ZOOM: Husky Zoomies! &nbsp;·&nbsp; CHUTE: parachute<br>Tap a weapon at the top to switch</div>`)
             : `<div class="ss-small" style="line-height:1.8">
 Fly: WASD / arrows / left stick &nbsp; Husky Zoomies: Shift / LT or X<br>Aim: mouse / right stick<br>Throw present: left click / A or RB<br>
 Parachute on last present: E / B or LB<br>Snowball cannon: right click or Space / RT<br>Sound: M &nbsp; Music: N</div>`;
+        const swapControls = { label: `Controls: Option ${scheme} ⇄`, action: () => { this.touch.setScheme(scheme === 1 ? 2 : 1); this.closeMenu(); this.pause(); } };
         this.showMenu('PAUSED', help, [
             { label: 'Resume', action: () => this.resume() },
+            ...(touch && this.touch ? [swapControls] : []),
             { label: 'Restart', action: () => { this.closeMenu(); this.newRun(); } },
             { label: 'End run', action: () => this.gameOver() },
             { label: 'Title screen', action: () => { this.sfx.wake(); this.showTitle(); } },

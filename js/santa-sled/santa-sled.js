@@ -6,7 +6,7 @@
 
 import { makeTeam } from './voxel-models.js?v=20261129n';
 
-const VERSION = '20261129n';
+const VERSION = '20261205b';
 
 // When the sled shows up. Months are 1-12.
 const SCHEDULE = {
