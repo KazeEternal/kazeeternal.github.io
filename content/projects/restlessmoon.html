@@ -1,0 +1,35 @@
+<figure style="margin:0 0 2rem"><img src="assets/projects/restlessmoon-banner.svg" alt="RestlessMoon: online co-op for Fuse, restored"></figure>
+
+<p class="lead">EA shut down the servers <em>Fuse</em> (Insomniac Games, 2013) used for matchmaking. Without them the game can't find or join co-op partners. RestlessMoon re-implements the parts of EA's <strong>Blaze</strong> server that Fuse talks to, so online co-op works again on real PS3 hardware, with no console modification.</p>
+
+<h2>What works</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Going online: redirector, ProtoSSL handshake, PSN ticket login</td><td><span class="status">Works</span></td></tr>
+<tr><td>Parties (playgroups) and the friends list</td><td><span class="status">Works</span></td></tr>
+<tr><td>Creating and joining co-op games, campaign stages, Echelon mode</td><td><span class="status">Works</span></td></tr>
+<tr><td>PSN invites</td><td><span class="status">Works</span></td></tr>
+<tr><td>Host migration when the host quits or loses its connection</td><td><span class="status">Works</span></td></tr>
+<tr><td>Built-in DNS server and web admin site (lobbies, players, bans, live logs)</td><td><span class="status">Works</span></td></tr>
+<tr><td>Matchmaking with strangers (public games, quick match)</td><td><span class="status status--gold">Next</span></td></tr>
+<tr><td>Leaderboards and stat screens</td><td><span class="status status--gold">Next</span></td></tr>
+<tr><td>RPCS3, Xbox 360, Xenia and recompiled ports</td><td><span class="status status--gray">Not tested</span></td></tr>
+</tbody></table></div>
+
+<h2>How it works</h2>
+<pre><code> PS3 ──DNS──&gt; RestlessMoon DNS      *.ea.com → RestlessMoon's IP, everything else relayed
+ PS3 ──TLS──&gt; gosredirector.ea.com:42127    (RestlessMoon) → "your Blaze server is here"
+ PS3 ──TLS──&gt; Blaze on :42127               login, parties, games, host migration
+ PS3 &lt;──P2P UDP──&gt; PS3                      the game itself, server not involved</code></pre>
+<ul>
+<li><strong>DNS.</strong> Each PS3 points its DNS at RestlessMoon, which answers EA's hostnames with its own address and relays every other lookup.</li>
+<li><strong>ProtoSSL.</strong> Fuse uses EA's old ProtoSSL library over SSLv3. RestlessMoon ships its own small SSLv3 implementation and presents a certificate built to pass a known signature-check flaw in old ProtoSSL versions.</li>
+<li><strong>Blaze.</strong> Authentication, Util, UserSessions, GameManager, PlayGroups, AssociationLists, Stats and GameReporting. Unknown requests get an empty success reply so the game keeps going.</li>
+<li><strong>Peer to peer.</strong> Gameplay runs directly between consoles, so a small VPS or a Raspberry Pi is plenty.</li>
+</ul>
+
+<h2>Built with</h2>
+<p>C# on .NET, split into focused projects (Auth, Blaze, BlazeProtocol, DNS, ProtoSsl, Server, Logging), with a Docker image, deploy kits for Linux, Raspberry Pi and Windows, and release automation that publishes kits to GitHub Releases and the container image to GitHub Packages. Tested on real PS3 hardware in December 2026.</p>
+
+<blockquote>RestlessMoon is an independent, non-commercial preservation project. It is not affiliated with, endorsed by or connected to Electronic Arts, Insomniac Games or Sony Interactive Entertainment, and contains no game files, EA or Sony code, or keys. You need your own copy of Fuse.</blockquote>

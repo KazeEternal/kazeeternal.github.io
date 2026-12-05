@@ -1,164 +1,299 @@
-    {
+{
   "credits": [
+    {
+      "title": "Call of Duty: Modern Warfare 4",
+      "year": 2026,
+      "platform": "Windows/PS5/XB S|X",
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
+      "category": "Engineering & Tools",
+      "role": "Expert Engineer",
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/4138eadd1bb476b0499f6ee7690aba461fdf179c/library_hero.jpg",
+      "logo": "",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg",
+      "cover": ""
+    },
+    {
+      "title": "Call of Duty: Warzone",
+      "year": 2026,
+      "yearLabel": "2020–now",
+      "live": true,
+      "platform": "Windows/PS4/PS5/XB1/XB S|X",
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "2020",
+        "end": ""
+      },
+      "category": "Engineering & Tools",
+      "role": "Sr. Software Engineer → Expert Engineer",
+      "description": "Live game: part of each year's seasonal updates and integration events since launch.",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/41805185a8493af69518e83d0dbb819e1de328d5/library_hero.jpg",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Call_of_Duty_Warzone_Logo.png",
+      "thumb": "",
+      "cover": "",
+      "logoInvert": true
+    },
     {
       "title": "Call of Duty: Black Ops 7",
       "year": 2025,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
-      "role": "Engineering",
-      "description": ""
+      "role": "Expert Engineer",
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3606480/ced309b03740ccd5f2ea33f58fc2059a2257e235/page_bg_raw.jpg",
+      "logo": "",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3606480/d7041a15f572f7702d5f4bc97e498cd3e1cc62e2/header.jpg",
+      "cover": ""
     },
     {
       "title": "Call of Duty: Black Ops 6",
       "year": 2024,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
-      "role": "Engineering",
-      "description": ""
+      "role": "Expert Engineer",
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4384550/4696fc45809f9b000a52ae0bfc7b5360067e74f7/library_hero.jpg",
+      "logo": "",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4384550/836828b783fc1208664d6c3f9fe88e9abf060813/header.jpg",
+      "cover": ""
     },
     {
       "title": "XDefiant",
       "year": 2024,
       "platform": "PS4/PS5/XB1/XB/PC",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
       "role": "Associate Tools Engineer",
-      "description": ""
+      "description": "",
+      "art": "",
+      "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/XDefiant_White_Logo.png/960px-XDefiant_White_Logo.png",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/a/ad/XDefiant_covert_art.jpeg"
     },
     {
       "title": "Call of Duty: Modern Warfare III",
       "year": 2023,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
-      "role": "Engineering",
-      "description": ""
+      "role": "Sr. Software Engineer",
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/f22ad06e641a913b9eb4f075f10b1ec61a1effd8/library_hero.jpg",
+      "logo": "https://cdn.akamai.steamstatic.com/steam/apps/2519060/logo.png",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/7d0f21912a075c33bbb5ea558100e187ceb234ac/header.jpg",
+      "cover": ""
     },
     {
       "title": "Call of Duty: Modern Warfare II",
       "year": 2022,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
-      "role": "Engineering",
-      "description": ""
-    },
-    {
-      "title": "Call of Duty: Warzone",
-      "year": 2020,
-      "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
-      "category": "Engineering & Tools",
-      "role": "Engineers",
-      "description": ""
+      "role": "Sr. Software Engineer",
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/cf1b578facd3adfa47d61532438ba4ccef0121c1/library_hero.jpg",
+      "logo": "",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/ce4d5e53b36cb9d3c4309d1df72bf8663bbbc7ef/header.jpg",
+      "cover": ""
     },
     {
       "title": "Call of Duty: Modern Warfare",
       "year": 2019,
       "platform": "Windows/PS4/XB1",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Engineering & Tools",
-      "role": "Engineering",
-      "description": ""
+      "role": "Sr. Software Engineer",
+      "description": "",
+      "art": "",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/5/57/Call_of_Duty_Modern_Warfare_Logo.png",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/1/1f/Call_of_Duty_Modern_Warfare_%282019%29_cover.jpg",
+      "logoBright": true
     },
     {
       "title": "South Park: The Fractured But Whole",
       "year": 2017,
       "platform": "Windows/PS4/XB1/Nintendo Switch",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Tools and Pipeline Engineer",
       "role": "Associate Tools Engineer",
-      "description": ""
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/488790/library_hero.jpg",
+      "logo": "",
+      "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/488790/header.jpg?t=1777994114",
+      "cover": ""
     },
     {
       "title": "Killer Instinct",
       "year": 2016,
       "platform": "Windows/XB1",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "UI and Store Front",
       "role": "UI Engineer, Tools, Scripting (UI)",
-      "description": ""
+      "description": "",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/577940/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/577940/logo.png",
+      "thumb": "",
+      "cover": ""
     },
     {
       "title": "Madden NFL 25",
       "year": 2013,
       "platform": "PS3/PS4/X360/XB1",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Graphics and Tools Engineer",
       "role": "Software Engineers",
-      "description": ""
+      "description": "",
+      "art": "",
+      "logo": "",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/2/25/Madden_NFL_25_Next-Gen.jpeg"
     },
-	{
+    {
       "title": "Madden NFL 15",
       "year": 2013,
       "platform": "PS3/PS4/X360/XB1",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Graphics and Tools Engineer",
       "role": "Software Engineers",
-      "description": ""
+      "description": "",
+      "art": "",
+      "logo": "",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/2/2a/Madden_15_Cover_Featuring_Richard_Sherman.png"
     },
     {
       "title": "NCAA Football 14",
       "year": 2013,
       "platform": "PS3/PS4/X360/XB1",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Graphics and Tools Engineer",
       "role": "Software Engineers",
-      "description": ""
+      "description": "",
+      "art": "",
+      "logo": "",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/9/9b/NCAA_Football_14_Cover.jpg"
     },
-	 {
+    {
       "title": "NCAA Football 15",
       "year": 2013,
       "platform": "PS3/PS4/X360/XB1",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
       "category": "Graphics and Tools Engineer",
       "role": "Software Engineers",
-      "description": ""
+      "description": "",
+      "art": "assets/credits/ncaa-field.svg",
+      "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/NCAA_Football_wordmark_color_darkbg.svg/960px-NCAA_Football_wordmark_color_darkbg.svg.png",
+      "thumb": "",
+      "cover": ""
     },
     {
       "title": "Call of Duty: Warzone Mobile",
       "year": 2024,
       "platform": "Android",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
-      "category": "Additional Credits",
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
+      "category": "Engineering & Tools",
       "role": "Sr. Software Engineer",
-      "description": ""
+      "description": "",
+      "art": "",
+      "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Logo-wzm-black1.png/960px-Logo-wzm-black1.png",
+      "thumb": "",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/5/58/COD_Warzone_Mobile_Key_Art.png",
+      "logoInvert": true
     },
     {
       "title": "Call of Duty: Vanguard",
       "year": 2021,
       "platform": "Windows/PS4/PS5/XB1/XB S|X",
-      "studio": "",
-      "workPeriod": { "start": "", "end": "" },
-      "category": "Additional Credits",
+      "studio": "Activision",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
+      "category": "Engineering & Tools",
       "role": "Sr. Software Engineer",
-      "description": "Supporting Tools and providing ownership of effects related tools for the game play run time environment. (Support Studio @ Raven)"
+      "description": "Supporting Tools and providing ownership of effects related tools for the game play run time environment. (Support Studio @ Raven)",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985820/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985820/logo.png",
+      "thumb": "",
+      "cover": ""
     },
     {
       "title": "Divekick: Addition Edition",
       "year": 2014,
       "platform": "PC/XB1/PS3/PS4/Vita",
       "studio": "",
-      "workPeriod": { "start": "", "end": "" },
-      "category": "Additional Credits",
+      "workPeriod": {
+        "start": "",
+        "end": ""
+      },
+      "category": "Generalist Credits",
       "role": "Software Engineer",
-      "description": "Engineering: UI, Graphics, Tools, Network, PhyreEngine Version Migration, XB1 Phyre Engine Porting <br/> Design: Redesigned the input handling for the UI system, adding various scrolling implementations. Redesigned the controller system to utilize the full controller instead of the clever tongue and cheek UI Input of two buttons for Quality of Life. Adjusted rendering bugs. "
+      "description": "Engineering: UI, Graphics, Tools, Network, PhyreEngine Version Migration, XB1 Phyre Engine Porting <br/> Design: Redesigned the input handling for the UI system, adding various scrolling implementations. Redesigned the controller system to utilize the full controller instead of the clever tongue and cheek UI Input of two buttons for Quality of Life. Adjusted rendering bugs. ",
+      "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244730/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244730/logo.png",
+      "thumb": "",
+      "cover": ""
     }
-  ]
+  ],
+  "_help": "yearLabel overrides the year shown (sorting still uses year). live: true marks an ongoing live-service game. Art (all optional): art = wide background, logo = transparent logo shown when the row expands, thumb = small banner shown instead when there's no logo, cover = box art (used as a blurred background and shown on expand). logoInvert flips a black logo to white; logoBright lifts a grey one. logoScale enlarges a logo that has a lot of empty space around it."
 }

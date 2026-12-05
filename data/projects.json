@@ -1,0 +1,328 @@
+{
+  "_help": "Projects shown on the Projects page. group is personal, academic or professional. status is active, shipped, early, prototype or archived. accent is green, blue, navy, orange, purple, red, gold, teal or pink. detail names a file in content/projects/ that opens as a full case study. Order here is the order on the page; featured ones go first.",
+  "projects": [
+    {
+      "id": "restlessmoon",
+      "title": "RestlessMoon",
+      "featured": true,
+      "group": "personal",
+      "year": "2026",
+      "status": "active",
+      "accent": "navy",
+      "icon": "🌙",
+      "image": "assets/projects/restlessmoon-banner.svg",
+      "summary": "A replacement online server for Fuse (Insomniac Games, 2013) on PS3. EA shut the servers down; RestlessMoon re-implements the parts of EA's Blaze server the game talks to, so online co-op works again on real PS3 hardware.",
+      "highlights": [
+        "Own SSLv3 / ProtoSSL implementation, so no console modification is needed",
+        "Blaze components: auth, sessions, game manager, parties, friends, stats",
+        "Host migration, PSN invites, built-in DNS, and a secure web admin site",
+        "Deploy kits for a Linux VPS, Raspberry Pi and Windows, with release automation"
+      ],
+      "tags": [
+        "C#",
+        ".NET",
+        "Networking",
+        "Reverse engineering",
+        "Preservation"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/KazeEternal/RestlessMoon"
+        }
+      ],
+      "detail": "restlessmoon"
+    },
+    {
+      "id": "pond",
+      "title": "Pond",
+      "featured": true,
+      "group": "personal",
+      "year": "Ongoing",
+      "status": "active",
+      "accent": "green",
+      "icon": "🪷",
+      "summary": "My self-hosted home platform: a family dashboard tying together media, wishlists, network and Wi-Fi management, cameras, and Hawkeye, a backup and host-health monitor with agents on every server. This site borrows its look.",
+      "highlights": [
+        "Hawkeye: agent-based host health, backup jobs, storage and service checks with alerts",
+        "Network views for switch ports, Wi-Fi access points and connected devices",
+        "Family wishlists, media carousels, analytics and power (UPS) monitoring",
+        "Holiday easter eggs, like the sled game you can play on this site"
+      ],
+      "tags": [
+        "Self-hosting",
+        "Web",
+        "Monitoring",
+        "Automation"
+      ],
+      "links": []
+    },
+    {
+      "id": "santa-sled",
+      "title": "Tommy & Sasha's Christmas Adventure",
+      "group": "personal",
+      "year": "2026",
+      "status": "shipped",
+      "accent": "red",
+      "icon": "🛷",
+      "summary": "A voxel sleigh game in three.js, built as a holiday easter egg for Pond. In season, the sled flies over the Home page here; click it to play. Procedural music, themes and a scoreboard included.",
+      "tags": [
+        "three.js",
+        "WebGL",
+        "Web Audio",
+        "Game"
+      ],
+      "links": [
+        {
+          "label": "Play it now",
+          "url": "?santa=1#/home"
+        }
+      ]
+    },
+    {
+      "id": "scriptor",
+      "title": "Scriptor",
+      "group": "personal",
+      "year": "2026",
+      "status": "active",
+      "accent": "blue",
+      "icon": "📜",
+      "summary": "A Windows desktop hub for discovering and running C# automation routines: parameter forms, playlists, execution logs, command shortcuts and a quick command palette.",
+      "tags": [
+        ".NET",
+        "Avalonia",
+        "C# scripting"
+      ],
+      "links": []
+    },
+    {
+      "id": "gamestation",
+      "title": "GameStation",
+      "group": "personal",
+      "year": "2026",
+      "status": "early",
+      "accent": "purple",
+      "icon": "🕹️",
+      "summary": "A self-hosted save-sync and emulator-library foundation for TrueNAS, Windows and SteamOS/Linux: a REST service, SQLite metadata, a CLI and emulator integration groundwork.",
+      "tags": [
+        ".NET",
+        "SQLite",
+        "REST",
+        "Emulation"
+      ],
+      "links": []
+    },
+    {
+      "id": "shard-engine",
+      "title": "Shard Engine & tools",
+      "group": "personal",
+      "year": "2012–2016",
+      "status": "archived",
+      "accent": "teal",
+      "icon": "💎",
+      "summary": "Personal engines for learning engine design. v1 in C# on XNA, PlayStation Mobile and later MonoGame; v2 in C++11 targeting DirectX 11 and Vulkan. Tools: Scene Forge (2D scenes), SEEK (particle effects) and Cauldron (asset pipeline).",
+      "tags": [
+        "C#",
+        "C++11",
+        "DirectX 11",
+        "Vulkan",
+        "Tools"
+      ],
+      "links": []
+    },
+    {
+      "id": "elemental-shards",
+      "title": "Elemental Shards",
+      "group": "personal",
+      "year": "2012–2014",
+      "status": "prototype",
+      "accent": "orange",
+      "icon": "🔷",
+      "summary": "A puzzle game prototyped in Flash at FIEA, rewritten in XNA for Xbox 360 as the first Shard Engine game, then ported to PlayStation Mobile and Vita. Memory limits drove shader-based colouring, a particle tool and scene tools.",
+      "tags": [
+        "XNA",
+        "Shaders",
+        "PS Vita",
+        "Box2D"
+      ],
+      "links": [
+        {
+          "label": "Prototype download",
+          "url": "https://drive.google.com/file/d/0B75_562kMMbrVVpWT3JlSVVxUGs/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "ray-tracer",
+      "title": "Ray Tracer",
+      "group": "academic",
+      "year": "2012",
+      "status": "archived",
+      "accent": "gold",
+      "icon": "✨",
+      "summary": "Started at FIEA: scenes assembled in DirectX 9 and handed to a CPU ray tracer, later multithreaded by splitting the image across worker threads.",
+      "tags": [
+        "C++",
+        "DirectX 9",
+        "Rendering",
+        "Multithreading"
+      ],
+      "links": []
+    },
+    {
+      "id": "plushy-knight",
+      "title": "Plushy Knight",
+      "featured": false,
+      "group": "academic",
+      "year": "2012",
+      "status": "shipped",
+      "accent": "pink",
+      "icon": "🧸",
+      "image": "https://i0.wp.com/alexlemke.com/wordpress/wp-content/uploads/2012/05/PK_Logo-1024x400.png",
+      "summary": "A cinematic adventure on Havok Vision Engine, made in nine months at FIEA. I was the camera, gameplay, cinematics and tools engineer: three camera systems, character control and a rumble authoring tool.",
+      "tags": [
+        "Havok Vision",
+        "Cameras",
+        "Cinematics",
+        "Tools"
+      ],
+      "links": [
+        {
+          "label": "Full run-through",
+          "url": "https://www.youtube.com/watch?v=YTaZXvvhFDo"
+        }
+      ],
+      "detail": "plushy-knight"
+    },
+    {
+      "id": "run-run-run",
+      "title": "Run Run Run",
+      "group": "academic",
+      "year": "2012",
+      "status": "prototype",
+      "accent": "teal",
+      "icon": "🦑",
+      "summary": "A two-player co-op Kinect game: players gesture to build launchers, bridges and balloons that guide a crowd of squids through each stage.",
+      "tags": [
+        "Kinect",
+        "Co-op",
+        "Gesture input"
+      ],
+      "links": []
+    },
+    {
+      "id": "maxination",
+      "title": "Maxination",
+      "group": "academic",
+      "year": "2011",
+      "status": "prototype",
+      "accent": "purple",
+      "icon": "🪶",
+      "summary": "A prototype about a boy who can push and pull attributes between objects: give a bird's flight to a rock, or a rock's weight to a bird. Short cutscenes carry the story.",
+      "tags": [
+        "Prototype",
+        "Puzzle"
+      ],
+      "links": [
+        {
+          "label": "Download",
+          "url": "https://drive.google.com/file/d/0B75_562kMMbrVExIb25KLXNQWTg/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      "id": "cod",
+      "title": "Call of Duty",
+      "group": "professional",
+      "year": "2019–now",
+      "status": "active",
+      "accent": "navy",
+      "icon": "🎖️",
+      "summary": "Senior, then Expert Engineer at Activision. Core tech and tools across Modern Warfare (2019), Vanguard, Modern Warfare II and III, Black Ops 6 and 7, Modern Warfare 4 and Warzone Mobile, plus Warzone's seasonal updates every year since launch, including ownership of effects tools for the gameplay runtime.",
+      "tags": [
+        "Core tech",
+        "Tools",
+        "Effects",
+        "Pipeline"
+      ],
+      "links": []
+    },
+    {
+      "id": "xdefiant",
+      "title": "XDefiant",
+      "group": "professional",
+      "year": "2024",
+      "status": "shipped",
+      "accent": "blue",
+      "icon": "🎯",
+      "summary": "Tools engineering credit on Ubisoft's free-to-play arena shooter.",
+      "tags": [
+        "Tools"
+      ],
+      "links": []
+    },
+    {
+      "id": "south-park",
+      "title": "South Park: The Fractured But Whole",
+      "group": "professional",
+      "year": "2017",
+      "status": "shipped",
+      "accent": "orange",
+      "icon": "🦸",
+      "summary": "Tools and pipeline engineering.",
+      "tags": [
+        "Tools",
+        "Pipeline"
+      ],
+      "links": []
+    },
+    {
+      "id": "killer-instinct",
+      "title": "Killer Instinct",
+      "group": "professional",
+      "year": "2016",
+      "status": "shipped",
+      "accent": "red",
+      "icon": "🥊",
+      "summary": "UI engineering, UI scripting and tools, including the in-game store front.",
+      "tags": [
+        "UI",
+        "Tools",
+        "Scripting"
+      ],
+      "links": []
+    },
+    {
+      "id": "divekick",
+      "title": "Divekick: Addition Edition",
+      "group": "professional",
+      "year": "2014",
+      "status": "shipped",
+      "accent": "gold",
+      "icon": "🦶",
+      "summary": "UI, graphics, tools and network engineering; a PhyreEngine version migration and the Xbox One port. Reworked UI input and scrolling, and moved the menus from the joke two-button input to the full controller.",
+      "tags": [
+        "PhyreEngine",
+        "UI",
+        "Porting",
+        "Xbox One"
+      ],
+      "links": []
+    },
+    {
+      "id": "madden-ncaa",
+      "title": "Madden NFL & NCAA Football",
+      "group": "professional",
+      "year": "2013–2014",
+      "status": "shipped",
+      "accent": "green",
+      "icon": "🏈",
+      "summary": "Graphics and tools engineering on Madden NFL 25, Madden NFL 15, NCAA Football 14 and the cancelled NCAA Football 15.",
+      "tags": [
+        "Graphics",
+        "Tools"
+      ],
+      "links": []
+    }
+  ]
+}

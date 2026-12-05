@@ -1,0 +1,36 @@
+{
+  "_help": "Filled in nightly by .github/workflows/achievements.yml (scripts/fetch-achievements.mjs). Put game titles in pinned to always show them first in the showcase.",
+  "sample": true,
+  "updated": "2026-12-05T00:00:00Z",
+  "profiles": [
+    {
+      "platform": "steam",
+      "name": "cruxics",
+      "url": "https://steamcommunity.com/id/cruxics",
+      "level": null,
+      "games": null,
+      "achievements": null,
+      "perfect": null
+    },
+    {
+      "platform": "psn",
+      "name": "KazeEternal",
+      "url": "https://psnprofiles.com/KazeEternal",
+      "level": null,
+      "platinum": null,
+      "gold": null,
+      "silver": null,
+      "bronze": null
+    },
+    {
+      "platform": "xbox",
+      "name": "KazeEternal",
+      "url": "https://www.xbox.com/play/user/KazeEternal",
+      "gamerscore": null,
+      "achievements": null
+    }
+  ],
+  "showcase": [],
+  "recent": [],
+  "pinned": []
+}

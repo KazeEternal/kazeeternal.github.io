@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }} · Kyle Peplow</title>
+    <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+    <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap">
+    <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ '/#/home' | relative_url }}"><span class="brand-name">Kyle Peplow</span></a>
+        <nav class="nav-tray"><a class="pill-btn is-active" href="{{ '/#/blog' | relative_url }}">📝 Blog</a><a class="pill-btn" href="{{ '/#/home' | relative_url }}">🏠 Home</a></nav>
+    </header>
+    <main class="view">
+        <section class="banner banner--orange">
+            <div>
+                <h1>{{ page.title }}</h1>
+                <div class="chips"><span class="chip">📅 {{ page.date | date: "%B %-d, %Y" }}</span>{% for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+            </div>
+        </section>
+        <article class="prose">{{ content }}</article>
+        <p style="margin-top:2rem"><a class="pill-btn" href="{{ '/#/blog/' | append: page.slug | relative_url }}">Open in the full site →</a></p>
+    </main>
+</body>
+</html>

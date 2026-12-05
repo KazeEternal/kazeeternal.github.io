@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+  <!-- Original artwork: a stylised football field, used for NCAA Football 15 (never released). -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3d1c"/><stop offset="1" stop-color="#14652e"/></linearGradient>
+    <radialGradient id="l" cx=".5" cy="-.1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <pattern id="s" width="120" height="400" patternUnits="userSpaceOnUse"><rect width="60" height="400" fill="#000" opacity=".08"/></pattern>
+  </defs>
+  <rect width="1200" height="400" fill="url(#g)"/>
+  <rect width="1200" height="400" fill="url(#s)"/>
+  <g stroke="#fff" stroke-opacity=".55" stroke-width="4">
+    <line x1="0" y1="40" x2="1200" y2="40"/><line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="120" y1="40" x2="120" y2="360"/><line x1="240" y1="40" x2="240" y2="360"/><line x1="360" y1="40" x2="360" y2="360"/>
+    <line x1="480" y1="40" x2="480" y2="360"/><line x1="600" y1="40" x2="600" y2="360" stroke-width="6"/><line x1="720" y1="40" x2="720" y2="360"/>
+    <line x1="840" y1="40" x2="840" y2="360"/><line x1="960" y1="40" x2="960" y2="360"/><line x1="1080" y1="40" x2="1080" y2="360"/>
+  </g>
+  <g fill="#fff" fill-opacity=".45" font-family="Arial Black, Impact, sans-serif" font-size="44" text-anchor="middle">
+    <text x="240" y="335">20</text><text x="480" y="335">40</text><text x="720" y="335">40</text><text x="960" y="335">20</text>
+  </g>
+  <rect width="1200" height="400" fill="url(#l)"/>
+</svg>

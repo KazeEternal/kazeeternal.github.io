@@ -2,91 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Plushy Knight: a game-development case study by Kyle Peplow.">
-    <title>Plushy Knight | Kyle Peplow</title>
-    <link rel="icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../css/MenuBar.css">
+    <title>Plushy Knight · Kyle Peplow</title>
+    <meta http-equiv="refresh" content="0; url=../#/projects/plushy-knight">
+    <link rel="canonical" href="../#/projects/plushy-knight">
 </head>
-<body>
-    <header class="site-header">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">&lt;/&gt;</span>
-            <span>Kyle Peplow</span>
-        </a>
-        <nav class="topnav" aria-label="Project navigation">
-            <a href="../index.html#projects">← All projects</a>
-        </nav>
-    </header>
-    <main class="page-content">
-        <header class="project-header">
-            <p class="eyebrow">Game development · FIEA · 2012</p>
-            <h1>Plushy Knight</h1>
-            <p class="hero-copy">A story-driven adventure game with a cinematic focus, developed by students at the University of Central Florida's Florida Interactive Entertainment Academy.</p>
-            <div class="project-meta">
-                <span class="tag">Havok Vision Engine</span>
-                <span class="tag">Camera systems</span>
-                <span class="tag">Gameplay</span>
-                <span class="tag">Cinematics</span>
-                <span class="tag">Tools</span>
-            </div>
-            <figure class="project-cover">
-                <img src="https://i0.wp.com/alexlemke.com/wordpress/wp-content/uploads/2012/05/PK_Logo-1024x400.png" alt="Plushy Knight logo">
-            </figure>
-        </header>
-
-        <article class="project-detail">
-            <dl class="fact-list">
-                <div><dt>Role</dt><dd>Camera, Gameplay, Cinematics &amp; Tools Engineer</dd></div>
-                <div><dt>Production</dt><dd>Nine months</dd></div>
-                <div><dt>Engine</dt><dd>Havok Vision Engine</dd></div>
-                <div><dt>Team</dt><dd>FIEA student project</dd></div>
-            </dl>
-
-            <h2>Project</h2>
-            <p><em>Plushy Knight</em> was developed during a nine-month FIEA production cycle in 2012. The team then spent three months adapting it for a potential free release with Big Brothers Big Sisters, including a port of video playback from Scaleform to DirectShow. Although that partnership did not proceed, a playable build was released without Scaleform.</p>
-            <p>The project combined adventure gameplay with cinematic storytelling. Limited resources and engine tooling required the team to build its own camera behavior, transitions, and authoring workflows.</p>
-
-            <h2>Responsibilities</h2>
-            <p>I served as systems architect and engineer across camera, gameplay, cinematics, and tools. I defined how the camera modes behaved and transitioned, how runtime data connected to authoring tools, and how designers and cinematic artists could use those systems.</p>
-            <p>I then implemented the player, on-rails, and cinematic camera systems; camera-path authoring; character movement and animation handling; and a controller-haptics (controller rumble) authoring tool. The post-production release work also included architecting and porting video playback from Scaleform to DirectShow.</p>
-
-            <h2>Three camera systems</h2>
-            <h3>Player-controlled camera</h3>
-            <p>I implemented a traditional third-person camera with environmental collision detection to preserve visibility during exploration and combat. The system cast multiple rays from the player's viewpoint to the controlled character and nearby NPCs, then adjusted the camera around opaque obstructions such as trees. Players controlled the camera with a mouse or the controller's right analog stick.</p>
-
-            <h3>On-rails camera</h3>
-            <p>I designed an on-rails camera system driven by splines placed in the editor. Each path controlled the camera position and viewpoint while guiding the player's attention toward objects, story elements, enemies, and other points of interest. Natural blending between the third-person and on-rails systems created a cinematic, God of War-inspired camera when the moment called for it.</p>
-
-            <h3>Cinematic camera</h3>
-            <p>Cinematics combined timeline-driven camera and entity movement along scene splines with Maya animation support. The system could attach entities and the camera to animation nodes, then use exported Maya animation to drive the scene until the sequence ended.</p>
-            <p>Building the system required three connected pieces:</p>
-            <ul class="list">
-                <li>An authoring tool to assemble cutscenes and test playback at runtime.</li>
-                <li>A data format for storing each cutscene's timeline, paths, entities, and animation references.</li>
-                <li>Engine support to load prefabricated cutscenes and play them during gameplay.</li>
-            </ul>
-            <p>The system also blended smoothly from the third-person or on-rails camera into a cinematic. When the scene ended, it returned control with the player and camera correctly positioned and oriented.</p>
-
-            <h2>Character control and haptics</h2>
-            <h3>Character control</h3>
-            <p>The character-control system translated analog-stick input into responsive locomotion and animation. It handled dead zones, turning, and movement speed without abrupt direction changes, then selected and blended the appropriate gameplay animations—from walking to striking—to keep player input and on-screen motion in sync.</p>
-
-            <h3>Haptics (controller rumble)</h3>
-            <p>I created Rumble Art so designers could author and tune Xbox 360 controller feedback without hard-coding one-off values in gameplay. The tool recorded rumble impulses and let users adjust the intensity and duration of the left and right motors, making it possible to match feedback to combat, movement, and other gameplay events.</p>
-
-            <h2>Media</h2>
-            <div class="media-grid">
-                <a class="media-card" href="https://www.youtube.com/watch?v=ixQ05vLxOh8">
-                    <img src="https://img.youtube.com/vi/ixQ05vLxOh8/hqdefault.jpg" alt="Plushy Knight trailer preview">
-                    <span>Watch the trailer →</span>
-                </a>
-                <a class="media-card" href="https://www.youtube.com/watch?v=YTaZXvvhFDo">
-                    <img src="https://img.youtube.com/vi/YTaZXvvhFDo/hqdefault.jpg" alt="Plushy Knight complete run-through preview">
-                    <span>Watch the complete run-through →</span>
-                </a>
-            </div>
-        </article>
-    </main>
-</body>
+<body><p>Moved to <a href="../#/projects/plushy-knight">the Plushy Knight case study</a>.</p></body>
 </html>

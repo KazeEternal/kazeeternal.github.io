@@ -1,0 +1,28 @@
+# GitHub Pages builds this site with Jekyll. Jekyll only touches the blog: Markdown posts in
+# _posts/ become pages, blog/posts.json (what the site reads) and feed.xml (RSS/Atom).
+# Everything else is copied through as-is.
+title: Kyle Peplow
+description: Game developer and generalist tools engineer. Notes on AI, tools, side projects and the games industry.
+author: Kyle Peplow
+url: https://kazeeternal.github.io
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
+exclude:
+  - README.md
+  - scripts/
+  - vscode/
+  - .vscode/
+  - "*.zip"
+  - preview.bat
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+excerpt_separator: "<!-- more -->"

@@ -1,0 +1,43 @@
+# Nightly: pull Steam / PlayStation / Xbox stats into data/achievements.json for the Trophies page.
+# Add the secrets in GitHub: repository Settings > Secrets and variables > Actions.
+# Any platform without its secret is skipped. Run it by hand from the Actions tab too.
+name: Sync achievements
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: achievements
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install PlayStation client
+        run: npm install --no-save psn-api@2
+      - name: Fetch stats
+        run: node scripts/fetch-achievements.mjs
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ vars.STEAM_ID }}
+          PSN_NPSSO: ${{ secrets.PSN_NPSSO }}
+          PSN_NAME: ${{ vars.PSN_NAME }}
+          XBL_API_KEY: ${{ secrets.XBL_API_KEY }}
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet data/achievements.json; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/achievements.json
+          git commit -m "Sync achievements"
+          git push
