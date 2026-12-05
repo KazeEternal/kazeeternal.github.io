@@ -1,5 +1,6 @@
 // Every page of the site. Each view returns HTML for the display area and, optionally, an `after`
 // function that wires up anything interactive once the HTML is in place.
+import { controllerMorph, startControllerMorph, controllerCredit } from './controllers.js';
 
 export const SECTIONS = [
     { id: 'home', label: 'Home', icon: '🏠', blurb: 'Start here: who I am and what I am building', color: '#2f9e44', tile: 'Welcome' },
@@ -328,7 +329,7 @@ async function credits(sub = 'year') {
     return { html: `
     <div class="view reveal">
         <section class="banner banner--navy">
-            <span class="banner__badge" aria-hidden="true">🎮</span>
+            ${controllerMorph()}
             <div style="flex:1">
                 <h1>Credits</h1>
                 <div class="kicker">Shipped games · ${list[list.length - 1].year} to ${list[0].year}</div>
@@ -342,7 +343,8 @@ async function credits(sub = 'year') {
         ${sub === 'area'
             ? [...byCat].map(([k, v]) => `${secHead('🗂️', esc(k), `${v.length} title${v.length > 1 ? 's' : ''}`, 'blue')}<div class="table-wrap"><table>${head}<tbody>${rows(v)}</tbody></table></div>`).join('')
             : `<div class="table-wrap"><table>${head}<tbody>${rows(list)}</tbody></table></div>`}
-    </div>` };
+        <p class="photo-credit">${controllerCredit}</p>
+    </div>`, after: startControllerMorph };
 }
 
 /* ------------------------------------------------------------------ blog */

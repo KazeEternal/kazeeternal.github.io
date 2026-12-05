@@ -594,3 +594,16 @@ html[data-mode="console"] body:has(.pad-bar:not([hidden])) .pad-bar { bottom: 18
 .welcome__sound input { width: 1.05rem; height: 1.05rem; accent-color: #6fb6ff; }
 .welcome__hint { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin-top: 1rem; color: rgba(220,235,255,.65); font-size: .82rem; }
 .welcome__hint .kbd { color: #fff; }
+
+/* Credits badge: real controllers through the generations (js/controllers.js) */
+.cmorph { position: relative; overflow: visible; }
+.cmorph::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; }
+.banner__badge .cmorph__pad { position: absolute; left: 50%; top: 46%; width: 80%; height: 58%; object-fit: contain; border-radius: 0; mix-blend-mode: multiply; opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(-14deg); filter: blur(6px); transition: opacity .5s ease, transform .75s cubic-bezier(.2,1.35,.35,1), filter .5s ease; }
+.banner__badge .cmorph__pad.is-on { opacity: 1; transform: translate(-50%, -50%); filter: blur(0); }
+.banner__badge .cmorph__pad.is-off { opacity: 0; transform: translate(-50%, -50%) scale(1.25) rotate(12deg); filter: blur(8px); transition-timing-function: ease-in; }
+.cmorph__label { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); white-space: nowrap; padding: .28rem .7rem; border-radius: 999px; background: #fff; color: #283593; font: 700 .72rem/1 var(--display-font); letter-spacing: .02em; box-shadow: 0 4px 12px rgba(0,0,0,.25), inset 0 0 0 1.5px #c5cae9; }
+.cmorph__label b { font-weight: 900; letter-spacing: .08em; margin-right: .2rem; }
+.cmorph__label.is-tick { animation: labelTick .45s ease; }
+@keyframes labelTick { from { opacity: 0; transform: translate(-50%, 5px); } }
+.photo-credit { margin: 1.6rem 0 0; font-size: .78rem; color: var(--ink-faint); }
+.photo-credit a { color: inherit; }

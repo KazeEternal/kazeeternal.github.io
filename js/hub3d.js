@@ -4,6 +4,7 @@
 
 import * as THREE from './santa-sled/vendor/three.module.min.js';
 import { audioContext } from './music.js';
+import { PADS } from './controllers.js';
 
 export function createHub(canvas, sections, { onFocus, onOpen }) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -126,6 +127,54 @@ export function createHub(canvas, sections, { onFocus, onOpen }) {
 
         return { s, holder, shell, back, front, shards, mesh, glow, core, refl, reflShell, reflContent, tex, texOn, lift: 0, scale: 1, spin: Math.random() * 6, shatter: 0 };
     });
+
+    // The Credits crystal holds real controllers through the generations instead of an icon, cycling
+    // like the badge on the Credits page. Two photo planes take turns: one spins out as the next springs in.
+    const padShow = (() => {
+        const tile = tiles.find((tl) => tl.s.id === 'credits');
+        if (!tile) return null;
+        const geo = new THREE.PlaneGeometry(1, 1);
+        const make = () => {
+            const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 }));
+            m.position.set(0, CH + 0.27, 0.02);
+            tile.holder.add(m);
+            return m;
+        };
+        const planes = [make(), make()];
+        const texs = new Array(PADS.length).fill(null);
+        PADS.forEach(([, , src], k) => loadKeyed(src).then((tx) => { texs[k] = tx; }).catch(() => {}));
+        return { tile, planes, texs, cur: -1, front: 0, p: 1, next: 0 };
+    })();
+    function stepPads(dt, vis) {
+        const ps = padShow;
+        if (!ps) return;
+        ps.next -= dt;
+        if (ps.next <= 0) {
+            // advance to the next photo that has loaded
+            for (let n = 1; n <= PADS.length; n++) {
+                const k = (ps.cur + n) % PADS.length;
+                if (ps.texs[k]) {
+                    ps.cur = k; ps.front ^= 1; ps.p = 0;
+                    const m = ps.planes[ps.front].material;
+                    m.map = ps.texs[k]; m.needsUpdate = true;
+                    break;
+                }
+            }
+            ps.next = 2;
+        }
+        ps.p = Math.min(1, ps.p + dt / 0.75);
+        const p = ps.p, back = 2.2, ease = 1 + (back + 1) * Math.pow(p - 1, 3) + back * Math.pow(p - 1, 2);
+        const inn = ps.planes[ps.front], out = ps.planes[ps.front ^ 1];
+        inn.material.opacity = Math.min(1, p * 1.6) * vis;
+        const si = inn.material.map?.userData.size || [1, 1], so = out.material.map?.userData.size || [1, 1];
+        const ki = 0.6 + 0.4 * ease, ko = 1 + 0.25 * p;
+        inn.scale.set(si[0] * ki, si[1] * ki, 1);
+        inn.rotation.z = -0.25 * (1 - p);
+        out.material.opacity = out.material.map ? (1 - Math.min(1, p * 1.8)) * vis : 0;
+        out.scale.set(so[0] * ko, so[1] * ko, 1);
+        out.rotation.z = 0.21 * p;
+        inn.renderOrder = out.renderOrder = ps.tile.mesh.renderOrder;
+    }
 
     const floor = new THREE.Mesh(new THREE.RingGeometry(R - 0.2, R + 0.2, 128), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
     floor.rotation.x = -Math.PI / 2;
@@ -301,6 +350,7 @@ export function createHub(canvas, sections, { onFocus, onOpen }) {
             tile.back.renderOrder = base; tile.mesh.renderOrder = base + 1;
             tile.front.renderOrder = base + 2; tile.shards.forEach((m) => { m.renderOrder = base + 2; });
             tile.reflShell.renderOrder = tile.reflContent.renderOrder = base - 1;
+            if (padShow?.tile === tile) stepPads(dt, tile.mesh.material.opacity);
         });
 
         for (let i = 0; i < MOTES; i++) {
@@ -427,6 +477,53 @@ export function createHub(canvas, sections, { onFocus, onOpen }) {
 }
 
 /* ---------- helpers ---------- */
+// Load a product photo and cut away its white studio background (flood fill from the edges, so white
+// parts of the controller itself stay), leaving the controller floating on transparency.
+function loadKeyed(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            const w = img.naturalWidth, h = img.naturalHeight;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(img, 0, 0);
+            let data;
+            try { data = g.getImageData(0, 0, w, h); } catch (e) { reject(e); return; }
+            const d = data.data, seen = new Uint8Array(w * h), stack = [];
+            const bg = (i) => { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2]; return Math.min(r, gg, b) > 222 && Math.max(r, gg, b) - Math.min(r, gg, b) < 18; };
+            for (let x = 0; x < w; x++) stack.push(x, x + (h - 1) * w);
+            for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+            while (stack.length) {
+                const i = stack.pop();
+                if (seen[i] || !bg(i)) continue;
+                seen[i] = 1;
+                d[i * 4 + 3] = 0;
+                const x = i % w, y = (i / w) | 0;
+                if (x > 0) stack.push(i - 1); if (x < w - 1) stack.push(i + 1);
+                if (y > 0) stack.push(i - w); if (y < h - 1) stack.push(i + w);
+            }
+            // soften the cut edge
+            for (let i = 0; i < w * h; i++) {
+                if (seen[i]) continue;
+                const x = i % w, y = (i / w) | 0;
+                if ((x > 0 && seen[i - 1]) || (x < w - 1 && seen[i + 1]) || (y > 0 && seen[i - w]) || (y < h - 1 && seen[i + w])) d[i * 4 + 3] = 150;
+            }
+            g.putImageData(data, 0, 0);
+            const t = new THREE.CanvasTexture(c);
+            t.colorSpace = THREE.SRGBColorSpace;
+            t.anisotropy = 4;
+            // fit inside a 1.55 x 1.2 box, keeping the photo's shape
+            const a = w / h;
+            t.userData.size = a > 1.55 / 1.2 ? [1.55, 1.55 / a] : [1.2 * a, 1.2];
+            resolve(t);
+        };
+        img.onerror = reject;
+        img.src = src;
+    });
+}
+
 // A six-sided crystal with a long point on top and a short one underneath, flattened a little so
 // it presents a broad face to the camera.
 function crystalGeometry() {
@@ -570,7 +667,7 @@ function tileTexture(s, on) {
     g.shadowColor = glowCol; g.shadowBlur = on ? 48 : 26;
     g.font = '150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     g.globalAlpha = on ? 1 : 0.88;
-    g.fillText(s.icon, S / 2, S * 0.4);
+    if (s.id !== 'credits') g.fillText(s.icon, S / 2, S * 0.4);
 
     g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 14; g.shadowOffsetY = 3;
     g.fillStyle = '#fff';
